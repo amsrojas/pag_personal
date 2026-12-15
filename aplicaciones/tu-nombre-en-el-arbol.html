@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu nombre en el árbol · Andrés M. Salazar</title>
-<meta name="application-version" content="12">
+<meta name="application-version" content="13">
 <meta name="description" content="Escribe un nombre y descubre su geometría. Crea una bola de Navidad calada y una tarjeta con tu propia dedicatoria.">
 <meta name="theme-color" content="#fbfaf5">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMyAtMjMgNDYgNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1MmEzMiIgc3Ryb2tlLXdpZHRoPSIyLjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDApIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoNDUpIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoOTApIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSIgZD0iTTAgMFYtMjFNLTQgLTE3IDAgLTEzIDQgLTE3TS02IC0xMiAwIC02IDYgLTEyIiAvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiIGQ9Ik0wIDBWLTIxTS00IC0xNyAwIC0xMyA0IC0xN00tNiAtMTIgMCAtNiA2IC0xMiIgLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgyMjUpIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIgZD0iTTAgMFYtMjFNLTQgLTE3IDAgLTEzIDQgLTE3TS02IC0xMiAwIC02IDYgLTEyIiAvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDMxNSkiIGQ9Ik0wIDBWLTIxTS00IC0xNyAwIC0xMyA0IC0xN00tNiAtMTIgMCAtNiA2IC0xMiIgLz48L3N2Zz4=">
@@ -436,6 +436,25 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
 @media(max-width:570px){#toast{width:calc(100vw - 38px);bottom:17px;text-align:center}#sharing{gap:10px}#sharePreview{max-height:33svh}}
 @media(max-height:540px){#sharePreview{max-height:24svh}#sharing{gap:8px}}
 </style>
+<style>
+#igStart{background:#edf3ec;border:1px solid #c9dccd;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:15px 18px;margin-block:16px;color:var(--ink);font:400 .96rem/1.35 var(--sans)}
+#igStart strong{font-size:1.03rem;display:flex;align-items:center;gap:8px}
+#igStart strong svg{flex:none;width:20px;height:20px}
+#igStart #igText,#igStart #igHelp{grid-column:1}
+#igHelp{display:block;color:#3e574c;font-size:.84rem}
+#igStart[data-blocked="1"] #igHelp{color:var(--ink);font-weight:650}
+#startChrome{grid-column:2;grid-row:1/4;display:flex;align-items:center;justify-content:center;gap:.45em;color:white;background:var(--ink);padding:12px 16px;border-radius:11px;font-weight:600;text-align:center;text-decoration:none;min-height:45px}
+#startChrome:after{content:'↗';display:inline;font:500 1.1rem/1 system-ui}
+@media(max-width:650px){
+ #igStart{grid-template-columns:1fr;gap:7px;padding:13px 15px;margin-block:12px}
+ #igStart #startChrome{grid-column:1;grid-row:auto;margin:2px 0}
+ #igStart #igHelp{font-size:.812rem}
+}
+#sharing #copyPic{min-height:40px;justify-self:center}
+#sharing #hdFallback{min-height:46px}
+#options #jpgBall,#options #jpgCard{border-color:#a2b9ab;background:#f3f8f2}
+@media(max-width:600px){#igStart{font-size:.85rem}#igStart:not([hidden])+.studio{margin-top:13px}#sharing #sharePreview{max-height:min(31svh,245px)}}
+</style>
 </head>
 <body>
 <header>
@@ -447,6 +466,50 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
  </div>
 </header>
 <main class="wrap">
+ <aside id="igStart" aria-labelledby="igTitle" hidden>
+  <strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M16 8l-2.3 5.7L8 16l2.3-5.7Z"/></svg><span id="igTitle">Estás en Instagram</span></strong>
+  <span id="igText">Para guardar tu diseño, abre esta página en tu navegador antes de empezar.</span>
+  <a id="startChrome" rel="noreferrer" referrerpolicy="no-referrer" hidden>Abrir en Chrome</a>
+  <span id="igHelp" role="status">Si no se abre, toca ⋯ y elige «Abrir en navegador externo».</span>
+ </aside>
+ <script>
+// El navegador integrado decide si autoriza el salto. No se intenta al cargar.
+const igUA=navigator.userAgent;
+const webView=/Instagram|IG_IAB/i.test(igUA)||
+ ((/;\s*wv\)/i.test(igUA)||(/iPhone|iPad|iPod/i.test(igUA)&&!/Safari|CriOS|FxiOS|EdgiOS/i.test(igUA)))&&/^https:\/\/(?:[a-z0-9-]+\.)*instagram\.com\//i.test(document.referrer));
+const instagramAndroid=webView&&/Android/i.test(igUA)&&location.protocol==='https:';
+const instagramApple=webView&&/iPhone|iPad|iPod/i.test(igUA)&&location.protocol==='https:';
+const externalApp=instagramAndroid||instagramApple;
+const basePage=location.origin+location.pathname+'?v=13';
+function externalURI(target){
+ if(target.origin!==location.origin||target.protocol!=='https:'||/[;#]/.test(target.pathname))throw Error();
+ if(instagramApple)return 'x-safari-https:'+target.href.slice(6);
+ if(!instagramAndroid)throw Error();
+ return 'intent://'+target.host+target.pathname+target.search+target.hash+
+  '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(target.href)+';end'
+}
+function showEntry(){
+ const banner=document.getElementById('igStart'),go=document.getElementById('startChrome');
+ if(!webView||location.protocol!=='https:'||location.hash.startsWith('#diseno='))return;
+ const txt=document.getElementById('igHelp');
+ banner.hidden=false;
+ if(!externalApp){txt.textContent='Para guardar, toca ⋯ y elige «Abrir en navegador externo».';return}
+ try{
+  go.href=externalURI(new URL(basePage));
+  go.textContent=instagramApple?'Abrir en Safari':'Abrir en Chrome';
+  go.hidden=false;
+  go.onclick=()=>{
+   setTimeout(()=>{
+    if(!document.hidden&&!banner.hidden){
+      banner.dataset.blocked='1';
+      txt.textContent=banner.dataset.help||'Toca ⋯ y elige «Abrir en navegador externo».';
+    }
+   },1400)
+  }
+ }catch{go.hidden=true;txt.textContent='Toca ⋯ y elige «Abrir en navegador externo».'}
+}
+showEntry();
+</script>
  <section class="studio" aria-label="Taller de Navidad">
   <div class="intro">
    <h1>Tu nombre <em>en el árbol</em><svg class="spark" viewBox="0 0 43 41" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16 1Q17 17 28 19Q17 21 16 37Q14 21 4 19Q14 17 16 1M35 21Q36 29 42 30Q36 31 35 40Q34 31 28 30Q34 29 35 21M31 0Q32 5 36 6Q32 7 31 12Q30 7 26 6Q30 5 31 0"/></svg></h1>
@@ -534,7 +597,9 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
    <div id="freeBar"><span>Colabora con la creación de aplicaciones educativas gratis</span><button id="offerGift"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2.4 15.3 2.4 8.7A5.4 5.4 0 0 1 12 5.3a5.4 5.4 0 0 1 9.6 3.4C21.6 15.3 12 21 12 21Z"/></svg>Aportar</button></div>
    
    <div id="options">
+   <button id="jpgBall" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 20 6-6 2 2 4-5 4 5"/></svg><span>Foto para celular<small dir="ltr">JPG · 1080 × 1080 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
    <button id="pngBall"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 20 6-6 2 2 4-5 4 5"/></svg><span>Foto del adorno<small>PNG · 1800 × 1800 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
+   <button id="jpgCard" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 7.8 6.2q1.2 1 2.4 0L21 6"/></svg><span>Tarjeta para celular<small dir="ltr">JPG · 1080 × 1350 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
    <button id="pngCard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 7.8 6.2q1.2 1 2.4 0L21 6"/></svg><span>Tarjeta personalizada<small>PNG · 1728 × 2160 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
    <button id="cutout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M9 6V3h6v3M12 3V1M5 11c4 3 10 5 15 3M4 14c4 3 10 5 15 3"/></svg><span>Adorno sin fondo<small>PNG transparente · 1720 × 1883 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
    <button id="laser"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L17 3q1-1 2 0l2 2q1 1 0 2L9 19l-5 1zm11-15 4 4"/></svg><span>Corte láser<small>SVG · escala 1:1 en mm · trazados cerrados</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
@@ -583,6 +648,8 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
     <a id="androidOpen" class="solid wide" hidden rel="noreferrer" referrerpolicy="no-referrer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M13 4h7v7m0-7L10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg>Continuar en Chrome</a>
     <a id="saveShare" referrerpolicy="no-referrer" class="solid wide" hidden download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span id="fileAction"></span></a>
     <button id="native" class="outline wide" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span id="nativeLabel">Compartir imagen</span></button>
+    <button id="copyPic" class="link" hidden>Copiar imagen</button>
+    <button id="hdFallback" class="solid wide" hidden>Preparar JPG para celular</button>
     <button id="plainView" class="link" hidden>Ver imagen completa</button>
     <p id="saveTip" class="small" hidden></p>
     <button id="backFormats" class="link" hidden>Otros formatos</button>
@@ -10740,11 +10807,11 @@ const strings={
   "يمكنك تنزيل الملف ومشاركته من جهازك."
  ],
  "transferPrivacy": [
-  "Al continuar en Chrome, el enlace lleva los datos del diseño, incluidos los textos visibles. Evita compartirlo si son privados. La página retira esos datos de la dirección al recibirlos.",
-  "When you continue in Chrome the link contains the design and its visible text. Keep it private. The page clears those details from the address when it opens.",
-  "Le lien vers Chrome contient le motif et vos textes. Gardez-le privé. Ces informations sont retirées de l’adresse à l’ouverture.",
-  "O link para o Chrome inclui o desenho e os textos visíveis. Mantenha-o privado. A página retira esses dados do endereço ao abrir.",
-  "يشمل رابط Chrome التصميم ونصوصه. احتفظ بخصوصيته. تُزال البيانات من العنوان عند فتح الصفحة."
+  "Al cambiar de navegador, el enlace del diseño incluye los textos visibles. Evita compartirlo si son privados. Al abrirlo, la página quita esos datos de la dirección.",
+  "When switching browsers, the design link contains its visible text. Keep it private. The page clears this information from the address when it opens.",
+  "Le lien vers l’autre navigateur contient vos textes. Gardez-le privé. La page retire ces informations de l’adresse à l’ouverture.",
+  "O link para outro navegador inclui os textos visíveis. Mantenha-o privado. A página retira esses dados do endereço ao abrir.",
+  "يشمل رابط الانتقال إلى المتصفح النصوص الظاهرة. احتفظ بخصوصيته. تُزال البيانات من العنوان عند فتح الصفحة."
  ],
  "saveAs": [
   "Guardar como…",
@@ -10864,6 +10931,125 @@ const strings={
   "Touchez pour revenir",
   "Toque para voltar",
   "اضغط للعودة"
+ ],
+ "igPrompt": [
+  "Para guardar tu diseño, abre esta página en tu navegador antes de empezar.",
+  "To save your design, open this page in your browser before you start.",
+  "Pour enregistrer votre création, ouvrez cette page dans votre navigateur avant de commencer.",
+  "Para salvar seu desenho, abra esta página no navegador antes de começar.",
+  "لحفظ تصميمك، افتح هذه الصفحة في متصفحك قبل البدء."
+ ],
+ "startChrome": [
+  "Abrir en Chrome",
+  "Open in Chrome",
+  "Ouvrir dans Chrome",
+  "Abrir no Chrome",
+  "فتح في Chrome"
+ ],
+ "igEarly": [
+  "Toca ⋯ y elige «Abrir en navegador externo».",
+  "Tap ⋯ and choose Open in external browser.",
+  "Touchez ⋯ et choisissez « Ouvrir dans le navigateur externe ».",
+  "Toque em ⋯ e escolha Abrir no navegador externo.",
+  "اضغط على ⋯ واختر الفتح في متصفح خارجي."
+ ],
+ "jpgBall": [
+  "Foto para celular",
+  "Phone photo",
+  "Photo pour mobile",
+  "Foto para celular",
+  "صورة للهاتف"
+ ],
+ "jpgCard": [
+  "Tarjeta para celular",
+  "Card for mobile",
+  "Carte pour mobile",
+  "Cartão para celular",
+  "بطاقة للهاتف"
+ ],
+ "jpgAgain": [
+  "Preparar JPG para celular",
+  "Prepare mobile JPG",
+  "Préparer le JPG pour mobile",
+  "Preparar JPG para celular",
+  "تحضير ملف JPG للهاتف"
+ ],
+ "copyPic": [
+  "Copiar imagen",
+  "Copy image",
+  "Copier l’image",
+  "Copiar imagem",
+  "نسخ الصورة"
+ ],
+ "picCopied": [
+  "Imagen copiada. Ya puedes pegarla en un chat.",
+  "Image copied. You can paste it into a chat.",
+  "Image copiée. Collez-la dans une conversation.",
+  "Imagem copiada. Você pode colá-la em uma conversa.",
+  "تم نسخ الصورة. يمكنك لصقها في محادثة."
+ ],
+ "picCopyFailed": [
+  "No se pudo copiar. Abre la imagen completa para hacer una captura.",
+  "Could not copy. Open the full image to take a screenshot.",
+  "Copie impossible. Affichez l’image entière pour faire une capture.",
+  "Não foi possível copiar. Abra a imagem inteira para fazer uma captura de tela.",
+  "تعذر النسخ. افتح الصورة كاملة لالتقاط لقطة شاشة."
+ ],
+ "savePhone": [
+  "Guardar o compartir",
+  "Save or share",
+  "Enregistrer ou partager",
+  "Salvar ou compartilhar",
+  "حفظ أو مشاركة"
+ ],
+ "iosSave": [
+  "En el menú del iPhone, elige «Guardar imagen» si aparece.",
+  "In the iPhone menu, choose Save Image if available.",
+  "Dans le menu de l’iPhone, choisissez « Enregistrer l’image » si disponible.",
+  "No menu do iPhone, escolha Salvar Imagem, se disponível.",
+  "في قائمة آيفون اختر حفظ الصورة إن ظهر الخيار."
+ ],
+ "holdImage": [
+  "Si no aparece la descarga, mantén pulsada la imagen para ver las opciones del teléfono.",
+  "If the download does not appear, press and hold the image to see your phone’s options.",
+  "Si le téléchargement ne démarre pas, appuyez longuement sur l’image pour voir les options du téléphone.",
+  "Se o download não aparecer, toque e segure a imagem para ver as opções do telefone.",
+  "إذا لم يظهر التنزيل، اضغط مطولًا على الصورة لعرض خيارات الهاتف."
+ ],
+ "startSafari": [
+  "Abrir en Safari",
+  "Open in Safari",
+  "Ouvrir dans Safari",
+  "Abrir no Safari",
+  "فتح في Safari"
+ ],
+ "nextSafari": [
+  "Continuar en Safari",
+  "Continue in Safari",
+  "Continuer dans Safari",
+  "Continuar no Safari",
+  "المتابعة في Safari"
+ ],
+ "toSafari": [
+  "Abre el diseño en Safari para guardarlo con tus textos.",
+  "Open your design in Safari to save it with your text.",
+  "Ouvrez la création dans Safari pour l’enregistrer avec vos textes.",
+  "Abra o desenho no Safari para salvar com seus textos.",
+  "افتح التصميم في Safari لحفظه مع النصوص."
+ ],
+ "inIG": [
+  "Estás en Instagram",
+  "You’re in Instagram",
+  "Vous êtes sur Instagram",
+  "Você está no Instagram",
+  "أنت في إنستغرام"
+ ],
+ "igHelp": [
+  "Si no se abre, toca ⋯ y elige «Abrir en navegador externo».",
+  "If it doesn’t open, tap ⋯ and choose Open in external browser.",
+  "Si le navigateur ne s’ouvre pas, touchez ⋯ et choisissez « Ouvrir dans le navigateur externe ».",
+  "Se não abrir, toque em ⋯ e escolha Abrir no navegador externo.",
+  "إذا لم يفتح، اضغط على ⋯ واختر الفتح في متصفح خارجي."
  ]
 };
 const langs=['es','en','fr','pt','ar'];
@@ -10948,7 +11134,7 @@ for(const b of document.querySelectorAll('[data-dismiss]'))b.onclick=close;
 for(const el of [$('modal'),$('zoom')])el.onclick=e=>{if(e.target!==el)return;let r=el.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()};
 $('help').onclick=()=>modal('info',tr('help'));
 $('privacy').onclick=()=>{
- $('linkPrivacy').hidden=!instagramAndroid;$('linkPrivacy').textContent=tr('transferPrivacy');
+ $('linkPrivacy').hidden=!externalApp;$('linkPrivacy').textContent=tr('transferPrivacy');
  modal('data',tr('privacy'))
 };
 function measured(){
@@ -11075,10 +11261,6 @@ function renderCopy(el,asCard,quality=1728){
 $('expand').onclick=()=>{render();if(!current)return;renderCopy($('big'),mode==='card');$('zoom').showModal()};
 $('quit').onclick=()=>$('zoom').close();
 $('zoom').addEventListener('close',()=>{if(!$('zoom').open)$('big').width=$('big').height=1});
-// La página instalada obtiene el dominio de su propia instancia. En el HTML
-// sin configurar y en el navegador normal se sigue trabajando localmente.
-const webView=/Instagram|IG_IAB/i.test(navigator.userAgent)||
- (/;\s*wv\)/i.test(navigator.userAgent)&&/^https:\/\/(?:[a-z0-9-]+\.)*instagram\.com\//i.test(document.referrer));
 // El selector escribe el Blob directamente. El enlace y el menú de compartir
 // son alternativas independientes y no confirman por sí mismos un guardado.
 const useTouch=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||window.innerWidth<=600;
@@ -11091,6 +11273,7 @@ function deliveryStatus(key='',kind='',name=''){
 }
 function resetDelivery(){
  ++deliveryId;
+ $('copyPic').hidden=$('hdFallback').hidden=true;$('copyPic').disabled=false;$('hdFallback').onclick=null;
  clearTransfer();
  const old=deliveryURL;
  deliveryURL='';pendingFile=nativeFile=null;
@@ -11099,7 +11282,7 @@ function resetDelivery(){
  pickFile.disabled=$('native').disabled=$('backFormats').disabled=false;
  fileLink.removeAttribute('aria-disabled');
  deliveryStatus();
- if(old.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(old),45000)
+ if(old.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(old),15000)
 }
 $('modal').addEventListener('close',()=>{if(!$('modal').open)resetDelivery()});
 $('backFormats').onclick=()=>{resetDelivery();$('download').click();$('close').focus({preventScroll:true})};
@@ -11141,7 +11324,7 @@ pickFile.onclick=async()=>{
   stream=await handle.createWritable();
   await stream.write(blob);
   await stream.close();closed=true;
-  const ok=await sameContents(handle,blob);
+  const ok=await limited(sameContents(handle,blob),4500);
   if(!deliveryOpen(job))return;
   if(ok)deliveryStatus('verified','ok',handle.name||filename);
   else deliveryStatus('incomplete','error')
@@ -11159,7 +11342,9 @@ fileLink.addEventListener('click',e=>{
  const job=pendingFile;
  if(!deliveryOpen(job)||pickFile.disabled){e.preventDefault();return}
 
- deliveryStatus('checkFolder','',job.filename);
+ if(webView){
+  deliveryStatus(job.ext==='jpg'||job.ext==='png'?'holdImage':'igMenu');
+ }else deliveryStatus('checkFolder','',job.filename);
 });
 $('native').onclick=async()=>{
  if(!nativeFile)return;
@@ -11169,7 +11354,7 @@ $('native').onclick=async()=>{
 };
 function configureSave(blob,filename,ext,sharing,kind){
  pendingFile={blob,filename,ext,kind};
- const touch=useTouch(),png=ext==='png',canPick=touch&&window.isSecureContext&&typeof window.showSaveFilePicker==='function';
+ const touch=useTouch()||webView,png=['jpg','png'].includes(ext),canPick=touch&&window.isSecureContext&&typeof window.showSaveFilePicker==='function';
  pickFile.hidden=!canPick;
 
  if(navigator.share&&navigator.canShare&&window.File){
@@ -11192,8 +11377,38 @@ function configureSave(blob,filename,ext,sharing,kind){
 // El enlace solo se construye cuando la persona decide abrir Chrome.
 // Se omiten los parámetros de campañas, el estado del aporte y los campos ajenos al diseño.
 const chromeAction=$('androidOpen');
-const instagramAndroid=webView&&/Android/i.test(navigator.userAgent)&&location.protocol==='https:';
+
 let savedAddress='',destinationHash='',handoffTimer=0;
+// El enlace de la historia abre la página donde Instagram decida. Un gesto
+// independiente puede pedir a Android que continúe en Chrome.
+function stopEntry(){if(!$('igStart').hidden)$('igStart').hidden=true}
+document.querySelector('.studio').addEventListener('input',stopEntry);
+document.querySelector('.studio').addEventListener('click',e=>{
+ if(e.target.closest('button'))stopEntry()
+});
+$('copyPic').onclick=async()=>{
+ const job=pendingFile;
+ if(!deliveryOpen(job)||$('copyPic').disabled)return;
+ $('copyPic').disabled=true;
+ let tmp;
+ try{
+  let data=job.blob;
+  if(job.ext==='jpg'){
+   if(!fileImage.naturalWidth)throw Error('image');
+   tmp=canvas(fileImage.naturalWidth,fileImage.naturalHeight);
+   tmp.getContext('2d').drawImage(fileImage,0,0);
+   data=encodeCanvas(tmp,'image/png')
+  }
+  await limited(navigator.clipboard.write([new ClipboardItem({'image/png':data})]),7500);
+  if(deliveryOpen(job))deliveryStatus('picCopied','ok')
+ }catch{
+  if(deliveryOpen(job))deliveryStatus('picCopyFailed','error')
+ }finally{
+  if(tmp)tmp.width=tmp.height=1;
+  if(deliveryOpen(job))$('copyPic').disabled=false
+ }
+};
+
 function clearTransfer(){
  clearTimeout(handoffTimer);
  if(savedAddress&&location.hash===destinationHash){
@@ -11206,24 +11421,37 @@ function clearTransfer(){
  $('plainImage').removeAttribute('src')
 }
 function showMobileActions(job){
- if(!webView)return;
- const isImage=job.ext==='png';
+ if(!webView){
+  if(nativeFile&&/iPhone|iPad|iPod/i.test(navigator.userAgent)&&['jpg','png'].includes(job.ext)){
+   $('nativeLabel').textContent=tr('savePhone');$('native').className='solid wide';
+   fileLink.className='link alternateLink';
+   $('saveTip').textContent=[tr('iosSave'),job.kind==='share'?tr('saveInfo'):''].filter(Boolean).join(' ');
+   $('saveTip').hidden=false
+  }
+  return
+ }
+ const isImage=['jpg','png'].includes(job.ext);
+ $('copyPic').hidden=!(isImage&&window.isSecureContext&&window.ClipboardItem&&navigator.clipboard?.write);
  $('plainView').hidden=!isImage;
  const preferred=pickFile.hidden&&!nativeFile;
- if(instagramAndroid){
+ if(externalApp){
   chromeAction.href='#';
+  chromeAction.lastChild.nodeValue=tr(instagramApple?'nextSafari':'openChrome');
   chromeAction.hidden=false;
   chromeAction.className=preferred?'solid wide':'outline wide'
  }
- if(nativeFile&&pickFile.hidden)$('native').className='solid wide';
- if(instagramAndroid||nativeFile||!pickFile.hidden)fileLink.className='link alternateLink';
- let tip=instagramAndroid?tr('toChrome'):nativeFile?tr('usePhone'):tr('igMenu');
+ if(nativeFile&&pickFile.hidden){
+  $('native').className='solid wide';
+  if(isImage&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('nativeLabel').textContent=tr('savePhone')
+ }
+ if(externalApp||nativeFile||!pickFile.hidden)fileLink.className='link alternateLink';
+ let tip=nativeFile?tr(isImage&&/iPhone|iPad|iPod/i.test(navigator.userAgent)?'iosSave':'usePhone'):instagramApple?tr('toSafari'):instagramAndroid?tr('toChrome'):tr('igMenu');
  if(!pickFile.hidden)tip=tr('chooseFolder');
  $('saveTip').textContent=[tip,job.kind==='share'?tr('saveInfo'):''].filter(Boolean).join(' ');
  $('saveTip').hidden=false
 }
 $('plainView').onclick=()=>{
- if(!deliveryOpen(pendingFile)||pendingFile.ext!=='png')return;
+ if(!deliveryOpen(pendingFile)||!['jpg','png'].includes(pendingFile.ext))return;
  const image=$('plainImage');
  image.src=fileImage.src;image.alt=fileImage.alt;
  $('singleImage').showModal()
@@ -11232,17 +11460,16 @@ $('singleImage').onclick=()=>$('singleImage').close();
 $('singleImage').addEventListener('close',()=>{$('plainImage').removeAttribute('src')});
 chromeAction.addEventListener('click',ev=>{
  const job=pendingFile;
- if(!instagramAndroid||!deliveryOpen(job)||pickFile.disabled){ev.preventDefault();return}
+ if(!externalApp||!deliveryOpen(job)||pickFile.disabled){ev.preventDefault();return}
  try{
   const dest=transferLink();
   const target=new URL(dest);
-  if(target.origin!==location.origin||target.protocol!=='https:'||/[;#]/.test(target.pathname))throw Error();
+  const uri=externalURI(target);
   if(!savedAddress)savedAddress=location.href;
   destinationHash=target.hash;
   try{history.replaceState(history.state,'',dest)}catch{}
   // El fragmento viaja antes del marcador final que interpreta Android.
-  chromeAction.href='intent://'+target.host+target.pathname+target.hash+
-   '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(dest)+';end';
+  chromeAction.href=uri;
   clearTimeout(handoffTimer);
   handoffTimer=setTimeout(()=>{
    if(!document.hidden&&deliveryOpen(job))deliveryStatus('igMenu')
@@ -11253,7 +11480,7 @@ chromeAction.addEventListener('click',ev=>{
 });
 function transferLink(){
  const kind=pendingFile?.kind||'';
- const card=kind==='pngCard'||(kind==='share'&&mode==='card');
+ const card=kind==='pngCard'||kind==='jpgCard'||(kind==='share'&&mode==='card');
  const keys=['name','year','lang','pattern','variant','density','color'];
  if(card)keys.push('from','note','stock','greeting');
  const data=Object.fromEntries(keys.map(k=>[k,state[k]]));
@@ -11261,7 +11488,7 @@ function transferLink(){
  const bytes=new TextEncoder().encode(raw);
  const payload=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
  // Descartar identificadores de campañas. El fragmento queda fuera de la petición HTTP.
- return location.origin+location.pathname+'#diseno='+payload
+ return basePage+'#diseno='+payload
 }
 function takeTransfer(){
  if(!location.hash.startsWith('#diseno='))return null;
@@ -11271,13 +11498,13 @@ function takeTransfer(){
   if(!/^[A-Za-z0-9_-]{1,4096}$/.test(code))return null;
   const raw=atob(code.replaceAll('-','+').replaceAll('_','/'));
   const {data,mode:requested,kind}=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(raw,ch=>ch.charCodeAt(0))));
-  if(!data||!['ball','card'].includes(requested)||!['','pngBall','pngCard','cutout','laser','stl','share'].includes(kind))return null;
+  if(!data||!['ball','card'].includes(requested)||!['','jpgBall','jpgCard','pngBall','pngCard','cutout','laser','stl','share'].includes(kind))return null;
   if(!Number.isSafeInteger(data.variant)||data.variant<0||data.variant>1000000)return null;
   for(const k of ['name','year','from','note','greeting']){
    if(k in data&&(typeof data[k]!=='string'||data[k].length>$(k).maxLength))return null
   }
   if(!Number.isInteger(data.pattern)||!motifs[data.pattern]||!langs.includes(data.lang)||typeof data.year!=='string')return null;
-  if((kind==='pngCard'&&requested!=='card')||(requested==='card'&&kind!=='pngCard'&&kind!=='share'))return null;
+  if((['jpgCard','pngCard'].includes(kind)&&requested!=='card')||(requested==='card'&&!['jpgCard','pngCard','share'].includes(kind)))return null;
   const clean=recoverData(data);
   if(!clean||!['pine','ivory','ruby','night'].includes(clean.stock))return null;
   return {data:clean,mode:requested,kind}
@@ -11292,27 +11519,80 @@ function resumeTransfer(x){
  else $('download').click()
 }
 
-async function pngBlob(el){
- try{
-  if(el.toBlob){
-   const b=await new Promise((ok,fail)=>{try{el.toBlob(ok,'image/png')}catch(ex){fail(ex)}});
-   if(b?.size>0)return b;
-  }
- }catch{}
- const url=el.toDataURL('image/png');
- if(!url.startsWith('data:image/png;base64,'))throw Error('PNG');
- const binary=atob(url.split(',')[1]),bytes=new Uint8Array(binary.length);
- for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);
- return new Blob([bytes],{type:'image/png'})
+// Una sola imagen ligera en memoria. La clave incluye textos, idioma, color,
+// variante y tipo de salida. Nunca se reutiliza en otro diseño.
+let fastEntry=null;
+function limited(promise,ms){
+ let timer;
+ return Promise.race([promise,new Promise((_,no)=>{timer=setTimeout(()=>no(Error('timeout')),ms)})]).finally(()=>clearTimeout(timer))
+}
+function encodeCanvas(el,mime){
+ const jpeg=mime==='image/jpeg';
+ const fromData=()=>{
+  const data=el.toDataURL(mime,.92);
+  if(!data.startsWith('data:'+mime+';base64,'))throw Error('image');
+  const raw=atob(data.split(',')[1]),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<bytes.length;i++)bytes[i]=raw.charCodeAt(i);
+  return new Blob([bytes],{type:mime})
+ };
+ if(!el.toBlob)return Promise.resolve(fromData());
+ const work=new Promise((resolve,reject)=>el.toBlob(b=>b?.size&&b.type===mime?resolve(b):reject(Error('encode')),mime,.92));
+ return limited(work,jpeg?2300:6500).catch(e=>{
+  if(!jpeg&&e.message==='timeout')throw e;
+  return fromData()
+ })
+}
+async function photoAssets(asCard){
+ if(asCard&&document.fonts){
+  await limited(document.fonts.ready,1100).catch(()=>{})
+ }else if(!asCard&&!tree.naturalWidth){
+  await limited(tree.decode(),2400);
+  if(!tree.naturalWidth)throw Error('background')
+ }
+}
+function smallImage(kind){
+ const asCard=kind==='jpgCard'||(kind==='share'&&mode==='card');
+ const key=JSON.stringify([kind,asCard,state]);
+ if(fastEntry?.key===key)return fastEntry.promise;
+ const ornament=piece,design={...state};
+ const entry={key};
+ fastEntry=entry;
+ entry.promise=(async()=>{
+  await photoAssets(asCard);
+  if(ornament!==piece||!ornament||ornament.width<2)throw Error('changed');
+  const w=kind==='share'?1200:1080,h=asCard?w*1.25:w;
+  const el=canvas(w,h);
+  try{
+   if(asCard)card(el,ornament,design,languages[design.lang]);else photo(el,ornament);
+   if(kind==='share')stampCredit(el,asCard);
+   return {blob:await encodeCanvas(el,'image/jpeg'),dimensions:w+' × '+h+' px · '}
+  }finally{el.width=el.height=1}
+ })().catch(e=>{if(fastEntry===entry)fastEntry=null;throw e});
+ return entry.promise
+}
+function mobileOptions(){
+ const fast=useTouch()||webView;
+ $('jpgBall').hidden=$('jpgCard').hidden=!fast;
+ if(!fast)return;
+ const a=mode==='card'?'jpgCard':'jpgBall',b=a==='jpgCard'?'jpgBall':'jpgCard';
+ $('options').prepend($(a),$(b));
+ // Empezar cuando el menú ya se ha pintado. El toque puede usar esta misma tarea.
+ const now=JSON.stringify(state);
+ setTimeout(()=>{
+  if($('modal').open&&!$('files').hidden&&current&&JSON.stringify(state)===now)smallImage(a).catch(()=>{})
+ },60)
+}
+function readLocalImage(blob){
+ return limited(new Promise((ok,fail)=>{
+  const reader=new FileReader();reader.onload=()=>ok(reader.result);
+  reader.onerror=()=>fail(reader.error);reader.readAsDataURL(blob)
+ }),2000)
 }
 function urlForFile(blob){
  if(URL.createObjectURL){
   try{return Promise.resolve(URL.createObjectURL(blob))}catch{}
  }
- return new Promise((ok,fail)=>{
-  const reader=new FileReader();reader.onload=()=>ok(reader.result);
-  reader.onerror=()=>fail(reader.error);reader.readAsDataURL(blob)
- })
+ return readLocalImage(blob)
 }
 function stampCredit(el,asCard){
  const ctx=el.getContext('2d');ctx.save();
@@ -11325,8 +11605,9 @@ async function prepareFile(kind,autoDownload=true){
  if(!current)return;
  resetDelivery();
  const id=deliveryId,sharing=kind==='share',png=!['laser','stl'].includes(kind);
- const asCard=kind==='pngCard'||(sharing&&mode==='card');
- const ext=png?'png':kind==='laser'?'svg':'stl';
+ const asCard=['jpgCard','pngCard'].includes(kind)||(sharing&&mode==='card');
+ const quick=kind==='jpgBall'||kind==='jpgCard'||(sharing&&(webView||useTouch()));
+ const ext=quick?'jpg':png?'png':kind==='laser'?'svg':'stl';
  const prefix=kind==='stl'?'3D':kind==='laser'?'Laser':kind==='cutout'?'PNG':asCard?tr('card'):tr(isSnow()?'snow':'short');
  const filename=prefix+'_'+baseName()+(sharing?'_amsrojas':'')+'.'+ext;
  const view=$('sharing'),message=$('sharedText');
@@ -11337,21 +11618,24 @@ async function prepareFile(kind,autoDownload=true){
  $('close').focus({preventScroll:true});
  let temp,blob,dimensions='';
  try{
-  await new Promise(ok=>setTimeout(ok,24));
+  if(!quick)await new Promise(ok=>setTimeout(ok,16));
   if(!active())return;
   if(png){
-   if(document.fonts)await document.fonts.ready;
-   if(!asCard&&kind!=='cutout'&&!tree.naturalWidth)await tree.decode();
-   if(!active())return;
-   temp=kind==='cutout'?coin(current,state.color,1720):renderCopy(canvas(1),asCard,sharing?1200:asCard?1728:1800);
-   if(sharing)stampCredit(temp,asCard);
-   dimensions=temp.width+' × '+temp.height+' px · ';
-   blob=await pngBlob(temp)
+   if(quick){
+    ({blob,dimensions}=await smallImage(kind))
+   }else{
+    if(kind!=='cutout')await photoAssets(asCard);
+    if(!active())return;
+    temp=kind==='cutout'?coin(current,state.color,1720):renderCopy(canvas(1),asCard,sharing?1200:asCard?1728:1800);
+    if(sharing)stampCredit(temp,asCard);
+    dimensions=temp.width+' × '+temp.height+' px · ';
+    blob=await encodeCanvas(temp,'image/png')
+   }
   }else if(kind==='stl')blob=new Blob([binary(current)],{type:'model/stl'});
   else blob=new Blob([laserSVG(current)],{type:'image/svg+xml;charset=utf-8'});
   if(!active())return;
   if(!blob?.size)throw Error('file');
-  const url=await urlForFile(blob);
+  const url=quick&&webView?await readLocalImage(blob).catch(()=>urlForFile(blob)):await urlForFile(blob);
   if(!active()){if(url.startsWith('blob:'))URL.revokeObjectURL(url);return}
   deliveryURL=url;
   if(png){
@@ -11370,6 +11654,9 @@ async function prepareFile(kind,autoDownload=true){
  }catch(e){
   if(active()){
    view.dataset.state='error';message.textContent=tr(png?'fileFail':'fileError');$('backFormats').hidden=false;
+   if(['pngCard','pngBall'].includes(kind)){
+    $('hdFallback').hidden=false;$('hdFallback').onclick=()=>prepareFile(asCard?'jpgCard':'jpgBall',false)
+   }
   }
  }finally{
   if(temp)temp.width=temp.height=1
@@ -11393,9 +11680,9 @@ $('download').onclick=()=>{
  const note=hasMarks?['El calado árabe omite los signos vocálicos.','Arabic cutouts omit vowel marks.','La découpe arabe omet les voyelles brèves.','O recorte árabe omite os sinais vocálicos.','يظهر الاسم المفرّغ بلا حركات.'][codeIndex()]+' ':'';
  $('advice').textContent=note+(current.scale<5.4?tr('thin')+' ':'')+tr('advice');
  $('stl').querySelector('small').textContent='STL · '+actualSize(current)+' × '+(3.2).toLocaleString(state.lang)+(state.lang==='ar'?' مم':' mm');
- modal('files',tr('fileTitle'));
+ mobileOptions();modal('files',tr('fileTitle'));
 };
-for(const key of ['pngBall','pngCard','cutout','laser','stl'])$(key).onclick=()=>prepareFile(key);
+for(const key of ['jpgBall','jpgCard','pngBall','pngCard','cutout','laser','stl'])$(key).onclick=()=>prepareFile(key);
 function clearPaper(){
  const box=$('printArea');for(const el of box.querySelectorAll('canvas'))el.width=el.height=1;
  box.replaceChildren()
@@ -11417,6 +11704,14 @@ else window.addEventListener('resize',()=>{if(current&&mode==='ball')drawScene()
 tree.onload=()=>{if(current)drawScene()};
 tree.onerror=()=>toast(tr('treeError'));
 
+bindText.push(()=>{
+ const entry=$('igStart');
+ if(entry.hidden)return;
+ entry.dataset.help=tr('igEarly');
+ $('igText').textContent=tr('igPrompt');
+ $('igHelp').textContent=tr(externalApp&&!entry.dataset.blocked?'igHelp':'igEarly');
+ $('startChrome').textContent=tr(instagramApple?'startSafari':'startChrome')
+});
 bindLocale();setLanguage(defaultLocale());show('ball');
 Promise.all([document.fonts.load('400 40px Arabia','العربية'),document.fonts.load('italic 600 96px Garamond'),document.fonts.load('500 42px Sans'),tree.decode()]).then(()=>{if(current)drawScene()}).catch(()=>{});
 
@@ -11571,7 +11866,7 @@ function setupContributions(){
 }
 setupContributions();
 const transferred=takeTransfer();
-if(transferred)resumeTransfer(transferred);else restoreEditor();
+if(transferred)resumeTransfer(transferred);else restoreEditor()
 </script>
 <script type="text/plain" id="licencias">Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
