@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplicaciones educativas de Andrés M. Salazar para construir figuras, medir áreas, diseñar máscaras, crear animaciones y explorar la geometría.">
+  <title>Aplicaciones | Andrés M. Salazar</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    /* Se conservan el ancho de lectura, la tipografía y los separadores de Exploraciones. */
+    .aplicaciones .lista-exploraciones { margin-block:1.6rem 0 }
+    .aplicaciones .lista-exploraciones a {
+      display:grid;
+      grid-template-columns:3.55rem minmax(0,1fr) 1.25rem;
+      align-items:center;
+      gap:1.25rem;
+      padding:1.03rem 0;
+    }
+    .icono-aplicacion {display:grid;place-items:center}
+    .icono-aplicacion svg {display:block;width:100%;height:auto;max-height:3.65rem}
+    .icono-aplicacion.medidor-de-areas svg {width:86%}
+    .icono-aplicacion.taller-de-bloques svg {width:94%}
+    .nombre-exploracion {line-height:1.38}
+    .descripcion-exploracion {line-height:1.5;margin-top:.24rem;color:#57646d}
+    .flecha {font-size:1.15rem;text-align:right;color:var(--color-secundario)}
+    .lista-exploraciones a:is(:hover,:focus-visible) :is(.flecha,.nombre-exploracion) {color:var(--color-ciencias)}
+    .aplicaciones .pie-sitio {display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap:wrap;margin-top:1.8rem;font-size:.9rem}
+    @media (max-width:560px) {
+      .aplicaciones .lista-exploraciones a {grid-template-columns:2.9rem minmax(0,1fr) .9rem;gap:.8rem;align-items:start}
+      .icono-aplicacion {margin-top:.18rem}
+      .nombre-exploracion {font-size:1.05rem}
+      .descripcion-exploracion {font-size:.91rem}
+      .flecha {font-size:1.05rem;line-height:1.4}
+    }
+    @media (max-width:365px) {
+      .aplicaciones .lista-exploraciones a {grid-template-columns:2.35rem minmax(0,1fr) .85rem;gap:.6rem}
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor aplicaciones">
+    <a class="volver" href="../index.html">← Inicio</a>
+    <h1>Aplicaciones</h1>
+    <ul class="lista-exploraciones">
+      <li>
+        <a href="regla-y-compas.html" aria-labelledby="n-regla-y-compas" aria-describedby="d-regla-y-compas">
+          <span class="icono-aplicacion regla-y-compas" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 46Q24 64 57 41" stroke="#589d89" stroke-width="2" stroke-dasharray="3 4"/>
+<g transform="rotate(-13 32 49)">
+<rect x="4" y="43" width="56" height="13" rx="2.4" fill="#f4b842"/>
+<path d="M4 53H60V54Q60 57 57.5 57H6.5Q4 57 4 54Z" fill="#cd7c20"/>
+<path d="M10 43.5v5m5.5-5v3m5.5-3v5m5.5-5v3m5.5-3v5m5.5-5v3m5.5-3v5m5.5-5v3m5.5-3v5" stroke="#7e501e" stroke-width="1.5"/></g>
+<path d="M32 4V13M12 50l-2 6m42-6 2 6" stroke="#253d52" stroke-width="3.2"/>
+<path d="M29 11L11 47l1 6 5-3 17-36z" fill="#285344"/>
+<path d="M35 11l18 36-1 6-5-3-17-36z" fill="#3c8b76"/>
+<path d="M20 34h24" stroke="#253d52" stroke-width="2.7"/>
+<rect x="29.3" y="29.7" width="5.4" height="8.6" rx="1.5" fill="#33536b"/>
+<circle cx="32" cy="13" r="8" fill="#234634"/><circle cx="32" cy="13" r="4" fill="#f7c458"/><circle cx="32" cy="13" r="1.6" fill="#8c5022"/></g></svg></span>
+          <span>
+            <span id="n-regla-y-compas" class="nombre-exploracion">Regla y compás</span>
+            <span id="d-regla-y-compas" class="descripcion-exploracion">Traza figuras, construye curvas de Bézier y diseña mosaicos de Voronoi.</span>
+          </span>
+          <span aria-hidden="true" class="flecha"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="medidor-de-areas.html" aria-labelledby="n-medidor-de-areas" aria-describedby="d-medidor-de-areas">
+          <span class="icono-aplicacion medidor-de-areas" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" style="stroke:none" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="12" fill="#096650"/><g stroke="white" stroke-width="2"><path d="M9 16V9h7m12 0h7v7m0 12v7h-7m-12 0H9v-7"/><path fill="#93e2ba" stroke="#93e2ba" d="M14 26C11 18 21 12 28 15C32 17 25 21 30 25Q32 33 23 29C19 27 17 32 14 26Z"/></g></svg></span>
+          <span>
+            <span id="n-medidor-de-areas" class="nombre-exploracion">Medidor de áreas</span>
+            <span id="d-medidor-de-areas" class="descripcion-exploracion">Estima el área de una figura fotografiada en un marco de medidas conocidas.</span>
+          </span>
+          <span aria-hidden="true" class="flecha"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="taller-de-bloques.html" aria-labelledby="n-taller-de-bloques" aria-describedby="d-taller-de-bloques">
+          <span class="icono-aplicacion taller-de-bloques" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><g transform="translate(1 16)"><path d="M0 8 13 1 26 8 13 15Z" fill="#6f9bf1"/><path d="M0 8V23L13 30V15Z" fill="#4078e3"/><path d="M26 8V23L13 30V15Z" fill="#2651b4"/><ellipse cx="13" cy="7" rx="4.6" ry="2.3" fill="#4078e3"/><ellipse cx="13" cy="5.6" rx="4.6" ry="2.3" fill="#6f9bf1" stroke="#fff" stroke-opacity=".4" stroke-width=".7"/></g><g transform="translate(25 16)"><path d="M0 8 13 1 26 8 13 15Z" fill="#53c6b1"/><path d="M0 8V23L13 30V15Z" fill="#24a192"/><path d="M26 8V23L13 30V15Z" fill="#1c746f"/><ellipse cx="13" cy="7" rx="4.6" ry="2.3" fill="#24a192"/><ellipse cx="13" cy="5.6" rx="4.6" ry="2.3" fill="#53c6b1" stroke="#fff" stroke-opacity=".4" stroke-width=".7"/></g><g transform="translate(13 0)"><path d="M0 8 13 1 26 8 13 15Z" fill="#ffce63"/><path d="M0 8V23L13 30V15Z" fill="#f6a52e"/><path d="M26 8V23L13 30V15Z" fill="#db701e"/><ellipse cx="13" cy="7" rx="4.6" ry="2.3" fill="#f6a52e"/><ellipse cx="13" cy="5.6" rx="4.6" ry="2.3" fill="#ffce63" stroke="#fff" stroke-opacity=".4" stroke-width=".7"/></g></svg></span>
+          <span>
+            <span id="n-taller-de-bloques" class="nombre-exploracion">Taller de bloques</span>
+            <span id="d-taller-de-bloques" class="descripcion-exploracion">Combina sólidos, explora simetrías y calcula el volumen de tu construcción.</span>
+          </span>
+          <span aria-hidden="true" class="flecha"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="taller-de-mascaras.html" aria-labelledby="n-taller-de-mascaras" aria-describedby="d-taller-de-mascaras">
+          <span class="icono-aplicacion taller-de-mascaras" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 46" aria-hidden="true" focusable="false"><path fill="#6850DC" d="M1 12 26 2 51 12 48 32 37 43 26 32 15 43 4 32Z"/><path fill="#967DEE" d="M1 12 26 2 14 17Z M51 12 26 2 38 17Z"/><path fill="#4429AE" d="M26 2 14 17 26 32 38 17Z"/><path fill="#301987" d="M26 2 26 32 38 17ZM4 32 15 43 14 23ZM48 32 37 43 38 23Z"/><path fill="white" d="M5 17 15 19 21 25 12 24ZM47 17 37 19 31 25 40 24Z"/></svg></span>
+          <span>
+            <span id="n-taller-de-mascaras" class="nombre-exploracion">Taller de máscaras</span>
+            <span id="d-taller-de-mascaras" class="descripcion-exploracion">Diseña una máscara con triángulos y obtén las piezas para armarla en papel.</span>
+          </span>
+          <span aria-hidden="true" class="flecha"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="taller-de-animacion.html" aria-labelledby="n-taller-de-animacion" aria-describedby="d-taller-de-animacion">
+          <span class="icono-aplicacion taller-de-animacion" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><g transform="rotate(-8 32 32)">
+<rect x="2" y="10" width="60" height="44" rx="5" fill="#253d52"/>
+<path d="M7 16h50M7 48h50" stroke="#fff" stroke-width="4" stroke-dasharray="5 4"/>
+<rect x="6" y="21" width="52" height="22" rx="1.4" fill="#fff5df"/>
+<path d="M22 21v22M40 21v22" stroke="#253d52" stroke-width="2.5"/>
+<circle cx="14" cy="36" r="5.2" fill="#f7ab34"/><circle cx="31" cy="29" r="5.8" fill="#ec8039"/><circle cx="49" cy="36" r="5.3" fill="#d85343"/>
+<path d="M12 34l1-1m16-6 1-1m17 8 1-1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></g></svg></span>
+          <span>
+            <span id="n-taller-de-animacion" class="nombre-exploracion">Taller de animación</span>
+            <span id="d-taller-de-animacion" class="descripcion-exploracion">Dibuja y anima cuadro a cuadro. Guarda tu creación como GIF o video.</span>
+          </span>
+          <span aria-hidden="true" class="flecha"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="papel-en-movimiento.html" aria-labelledby="n-papel-en-movimiento" aria-describedby="d-papel-en-movimiento">
+          <span class="icono-aplicacion papel-en-movimiento" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><path fill="#cc632e" d="M27 40 54 26 62 7 62 34 41 53Z"/>
+<path fill="#f1bb77" d="M48 30 62 7 62 23 53 26Z"/>
+<path fill="#e2853f" d="M21 31 39 21 50 42 40 55 15 56Z"/>
+<path fill="#b94d29" d="M39 21 35 45 50 42Z"/>
+<path fill="#f4ad60" d="M35 45 40 55 50 42Z"/>
+<path fill="#fff2dd" d="M17 30 21 56 30 35Z"/>
+<path fill="#c4562b" d="M6 21 4 3 20 14 35 3 33 23 19 39Z"/>
+<path fill="#f3984b" d="M6 21 19 11 33 22 19 39Z"/>
+<path fill="#253d52" d="M8 17 7 9 14 14ZM26 14 32 9 31 17Z"/>
+<path fill="#fff1d4" d="M1 22 12 23 19 35 26 23 38 22 19 39Z"/>
+<g fill="#253d52"><circle cx="13.3" cy="22.8" r="1.65"/><circle cx="25" cy="22.8" r="1.65"/><path d="M15 34h8l-4 5Z"/></g>
+<circle cx="39" cy="43" r="3.5" fill="#f9d994" stroke="#8e4422" stroke-width="1.3"/><circle cx="39" cy="43" r="1.3" fill="#784128"/></svg></span>
+          <span>
+            <span id="n-papel-en-movimiento" class="nombre-exploracion">Papel en movimiento</span>
+            <span id="d-papel-en-movimiento" class="descripcion-exploracion">Recorta una figura, articula sus piezas y sigue la trayectoria de cada punto.</span>
+          </span>
+          <span aria-hidden="true" class="flecha"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a href="tu-nombre-en-el-arbol.html" aria-labelledby="n-tu-nombre-en-el-arbol" aria-describedby="d-tu-nombre-en-el-arbol">
+          <span class="icono-aplicacion tu-nombre-en-el-arbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><circle cx="32" cy="7" r="4.7" stroke="#b78c45" stroke-width="2.4"/>
+<path d="M23 18v-6q0-2 2-2h14q2 0 2 2v6" fill="#dca949"/>
+<path d="M28 12v4m4-4v4m4-4v4" stroke="#f9e6a5" stroke-width="1.7"/>
+<circle cx="32" cy="38" r="23.2" fill="#9a2936"/>
+<path d="M13 51C2 30 23 7 44 18 53 30 43 54 13 51Z" fill="#bb3942"/>
+<circle cx="32" cy="38" r="19.3" stroke="#f9cd86" stroke-width="1.35" stroke-dasharray="1 3.04" stroke-linecap="round"/>
+<path fill="#fff5d7" fill-rule="evenodd" d="m31 25-9.1 21-2.2.8v1.8h8v-1.8l-2.7-.8 1.8-4.6h9.1l1.8 4.6-2.9.8v1.8h10v-1.8l-2.4-.8-9-21Zm.25 5.3 3.8 9h-7.4Z"/>
+<path d="m51 8 1.9 5.8L59 16l-6.1 1.9L51 24l-2-6.1-6-1.9 6-2.2Z" fill="#e3b24e"/></svg></span>
+          <span>
+            <span id="n-tu-nombre-en-el-arbol" class="nombre-exploracion">Tu nombre en el árbol</span>
+            <span id="d-tu-nombre-en-el-arbol" class="descripcion-exploracion">Convierte un nombre en un adorno de Navidad y crea una tarjeta con tu dedicatoria.</span>
+          </span>
+          <span aria-hidden="true" class="flecha"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <footer class="pie-sitio">
+      <a href="../index.html">← Volver al inicio</a>
+      <a href="../exploraciones/index.html">Exploraciones computacionales <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.16em"><path d="M4.75 15.25 15.25 4.75m-9 0h9v9"/></svg></span></a>
+    </footer>
+  </main>
+</body>
+</html>

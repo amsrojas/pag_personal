@@ -17,6 +17,11 @@
     .method-grid>div{min-width:0}.formula mjx-container[display="true"]{margin:.35em 0!important}
     .math mjx-container{color:inherit}.empty-mark mjx-container{font-size:100%!important}
     @media(max-width:500px){.formula{font-size:.9rem;padding:12px 8px}}
+    .layout > *, .side, .side > *, .method-inner {min-width:0}
+    .result-number.pending{font-size:2.25rem;letter-spacing:-.025em}
+    .explore-label{display:block;margin:14px 0 5px;font-size:.85rem;font-weight:650}
+    #explore-nutrient{max-width:19rem}
+    #explore-body th{font-size:inherit;color:var(--ink)}
   </style>
 </head>
 <body class="math-ignore">
@@ -35,10 +40,10 @@
           <div class="field"><label for="product">Producto <span class="optional">· opcional</span></label><input id="product" maxlength="150" placeholder="Nombre del alimento" autocomplete="off"></div>
           <div class="field"><label for="portion">Porción <span class="optional">· opcional</span></label><input id="portion" maxlength="100" placeholder="Ej.: 1 vaso (200 mL)" autocomplete="off"></div>
         </div>
-        <div class="note" id="entry-help"><strong>Escribe 0 si la etiqueta declara cero.</strong> Deja vacío un dato no disponible (ND). Usa coma o punto decimal, sin separadores de miles.</div>
-        <div class="group-label"><span>Para calcular la energía</span><span>Tres datos obligatorios</span></div>
+        <div class="note" id="entry-help"><strong>Escribe 0 si la etiqueta declara cero.</strong> Si falta una cantidad, deja el campo vacío o escribe ND. Usa coma o punto decimal, sin separadores de miles.</div>
+        <div class="group-label"><span>Para calcular la energía</span><span>Necesarios para la distancia</span></div>
         <div id="energy-fields"></div>
-        <div class="group-label"><span>Otros nutrientes valorados</span><span>Vacío = ND</span></div>
+        <div class="group-label"><span>Otros nutrientes valorados</span><span>Cantidades por porción</span></div>
         <div id="scored-fields"></div>
         <div class="optional-energy field">
           <label for="declared-energy">Energía declarada <span class="optional">· opcional</span></label>
@@ -46,28 +51,28 @@
           <p class="helper" id="declared-help" style="margin-top:7px">Se muestra como referencia. El modelo utiliza la energía estimada con los tres primeros nutrientes.</p>
         </div>
         <div id="form-errors" class="error-box" tabindex="-1" hidden></div>
-        <div class="actions"><button class="btn primary" type="submit">Calcular distancia</button><button class="btn" id="example-btn" type="button">Cargar ejemplo</button><button class="btn quiet" id="clear-btn" type="button">Limpiar</button></div>
+        <div class="actions"><button class="btn primary" type="submit">Calcular resultado</button><button class="btn" id="example-btn" type="button">Ejemplo original</button><button class="btn" id="book-btn" type="button">Ejemplo del libro</button><button class="btn quiet" id="clear-btn" type="button">Limpiar</button></div>
       </form>
     </section>
     <aside class="side" aria-label="Resultado e interpretación">
       <section class="card result-card" id="result" tabindex="-1" aria-labelledby="result-title">
         <h2 class="result-kicker" id="result-title">Distancia al perfil objetivo</h2>
-        <div id="result-empty"><div class="empty-mark math" aria-hidden="true">\(d=?\)</div><p class="empty-copy" id="empty-copy">Completa los datos de la etiqueta y pulsa «Calcular distancia».</p></div>
+        <div id="result-empty"><div class="empty-mark math" aria-hidden="true">\(d=?\)</div><p class="empty-copy" id="empty-copy">Completa los datos de la etiqueta y pulsa «Calcular resultado».</p></div>
         <div id="result-content" hidden>
           <p class="result-number" id="distance"></p>
-          <p class="metric-caption">Adimensional · cuatro decimales</p>
+          <p class="metric-caption" id="metric-caption">Adimensional · cuatro decimales</p>
           <p id="rounding-note" class="helper" hidden>El valor es positivo, pero es menor que 0.0001.</p>
           <div class="product-summary"><strong id="result-product"></strong><span id="result-portion"></span></div>
           <div class="stats"><div class="stat"><span class="label">Energía estimada</span><span class="value" id="estimated-energy"></span></div><div class="stat"><span class="label">Datos disponibles</span><span class="value" id="availability"></span></div></div>
           <p class="helper" id="declared-result" style="margin-top:10px" hidden></p>
-          <p class="result-explanation">Un valor menor indica mayor cercanía al objetivo del modelo. La distancia incluye las penalizaciones por información incompleta.</p>
+          <p class="result-explanation" id="interpretation">Un valor menor indica mayor cercanía al objetivo del modelo. La distancia incluye las penalizaciones por información incompleta.</p>
           <div id="missing-note" class="missing-note" hidden></div>
-          <div class="decomposition"><h3>Composición de <span class="math">\(d^2\)</span></h3><div><span>Nutrientes informados</span><strong id="observed-squared"></strong></div><div><span>Datos no disponibles</span><strong id="missing-squared"></strong></div></div>
+          <div class="decomposition" id="decomposition"><h3>Composición de <span class="math">\(d^2\)</span></h3><div><span>Nutrientes informados</span><strong id="observed-squared"></strong></div><div><span>Datos no disponibles</span><strong id="missing-squared"></strong></div></div>
           <div id="warnings" class="warning-note" hidden></div>
           <div class="result-tools"><button class="btn" type="button" id="csv-btn">Descargar CSV</button><button class="btn" type="button" id="print-btn">Imprimir resultado</button></div>
         </div>
       </section>
-      <section class="card aside-note"><p><strong>Cero y ND tienen efectos distintos.</strong> Un dato declarado como cero se calcula con las fórmulas. Para un nutriente valorado con dato ND se asigna <span class="math">\(v_i\)</span> = 0.</p><p>Los siete nutrientes valorados son proteína, fibra, calcio, hierro, sodio, grasa saturada y azúcares añadidos.</p></section>
+      <section class="card aside-note"><p><strong>Cero y ND tienen efectos distintos.</strong> Un dato declarado como cero se calcula con las fórmulas. Con energía estimada positiva, un dato ND en una de las seis filas restantes recibe <span class="math">\(v_i\)</span> = 0.</p><p>Si falta grasa total, carbohidratos totales o proteína, se muestran las proporciones disponibles. La distancia queda pendiente.</p></section>
       <section class="card aside-note"><p><strong>Lectura del resultado.</strong> La distancia describe este modelo matemático. Su interpretación debe considerar la porción, los datos disponibles y las decisiones del modelo.</p></section>
     </aside>
   </div>
@@ -80,6 +85,20 @@
       </table>
     </div>
     <p class="table-note" id="contribution-note"></p>
+  </section>
+  <section class="card detail-card no-print" id="explore" aria-labelledby="explore-title" hidden>
+    <div class="card-head"><h2 id="explore-title">¿Qué cambia entre declarar cero y omitir una cantidad?</h2>
+      <p>Elige una fila. Las tres lecturas conservan las demás cantidades de tu etiqueta.</p>
+      <label for="explore-nutrient" class="explore-label">Nutriente que se compara</label>
+      <select id="explore-nutrient"></select>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de las tres lecturas">
+      <table><caption id="explore-caption"></caption>
+        <thead><tr><th scope="col">Lectura de la fila</th><th scope="col">Cantidad</th><th scope="col">Energía estimada</th>
+          <th scope="col"><span class="math">\(q_i\)</span></th><th scope="col"><span class="math">\(v_i\)</span></th>
+          <th scope="col">Distancia</th></tr></thead><tbody id="explore-body"></tbody></table>
+    </div>
+    <p class="table-note" id="explore-reading" aria-live="polite"></p>
   </section>
   <details class="card method"><summary>Fórmulas y referencias del modelo</summary><div class="method-inner">
     <div class="method-grid">
@@ -94,7 +113,7 @@
         <p style="margin-top:8px"><span class="math">\(\mathcal R=\{7,8,9\}\)</span>: sodio, grasa saturada y azúcares añadidos.</p>
         <div class="formula math">\[u_i=\begin{cases}\max\{0,1-q_i\},&amp;i\in\mathcal B,\\[3pt]\max\{0,q_i-1\},&amp;i\in\mathcal R.\end{cases}\]</div>
         <div class="formula math">\[v_i=e^{-u_i^2}.\]</div>
-        <p>Cuando un dato valorado es ND, <span class="math">\(p_i\)</span>, <span class="math">\(q_i\)</span> y <span class="math">\(u_i\)</span> quedan como ND y se asigna <span class="math">\(v_i=0\)</span>. Ese componente aporta <span class="math">\(1/7\)</span> a <span class="math">\(d^2\)</span>.</p>
+        <p>Con energía estimada positiva, cuando un dato valorado es ND, <span class="math">\(p_i\)</span>, <span class="math">\(q_i\)</span> y <span class="math">\(u_i\)</span> quedan como ND y se asigna <span class="math">\(v_i=0\)</span>. Ese componente aporta <span class="math">\(1/7\)</span> a <span class="math">\(d^2\)</span>. Con <span class="math">\(m\)</span> datos ND, la distancia es al menos <span class="math">\(\sqrt{m/7}\)</span>.</p>
       </div>
       <div><h3>Distancia al perfil objetivo</h3>
         <div class="formula math">\[d(A)=\sqrt{\frac{1}{7}\sum_{i=3}^{9}(1-v_i)^2}.\]</div>
@@ -156,7 +175,7 @@ window.typesetCalculatorMath=function(nodes){
   const UNIT_GRAMS = {g:1,mg:0.001,ug:0.000001};
   function parseDecimal(value) {
     const text = String(value).trim();
-    if (text === '') return null;
+    if (text === '' || text.toUpperCase() === 'ND') return null;
     if (!/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text)) throw new Error('Usa un número no negativo, con coma o punto decimal y sin separadores de miles.');
     const n = Number(text.replace(',','.'));
     if (!Number.isFinite(n)) throw new Error('El número es demasiado grande.');
@@ -166,32 +185,63 @@ window.typesetCalculatorMath=function(nodes){
     if (!(from in UNIT_GRAMS) || !(to in UNIT_GRAMS)) throw new Error('Unidad no válida.');
     return value * (UNIT_GRAMS[from] / UNIT_GRAMS[to]);
   }
-  function calculateProfile(amounts) {
-    if (!Array.isArray(amounts) || amounts.length !== 9) throw new Error('Se necesitan nueve cantidades.');
-    amounts.forEach((v,i) => {
-      if (v === null && !NUTRIENTS[i].required) return;
-      if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) throw new Error('Revisa el dato de '+NUTRIENTS[i].name+'.');
-    });
-    const energy = 9*amounts[0]+4*amounts[1]+4*amounts[2];
-    if (!Number.isFinite(energy) || energy <= 0) throw new Error('La energía estimada debe ser positiva. Revisa grasa total, carbohidratos y proteína.');
-    const rows = NUTRIENTS.map((n,i) => {
+  function analyzeLabel(amounts) {
+    if (!Array.isArray(amounts) || amounts.length !== NUTRIENTS.length) {
+      throw new Error('Se necesitan nueve cantidades.');
+    }
+    const rows = NUTRIENTS.map((nutrient, i) => {
       const a = amounts[i];
-      if (a === null) return {...n,a:null,p:null,q:null,u:null,v:0,loss:1,c:null,missing:true};
-      const p=a/n.reference, q=p/(energy/2000);
-      if (!Number.isFinite(p) || !Number.isFinite(q)) throw new Error('Las cantidades producen un resultado fuera del rango numérico. Revisa las unidades.');
-      if (!n.group) return {...n,a,p,q,u:null,v:null,loss:0,c:null,missing:false};
-      const u=n.group==='B'?Math.max(0,1-q):Math.max(0,q-1);
-      const v=Math.exp(-u*u);
-      const residual=-Math.expm1(-u*u);
-      return {...n,a,p,q,u,v,loss:residual*residual,c:null,missing:false};
+      if (a !== null && (!Number.isFinite(a) || a < 0)) {
+        throw new Error('Revisa el dato de '+nutrient.name+'.');
+      }
+      return {...nutrient, a, missing:a === null, p:a === null ? null : a/nutrient.reference,
+              q:null, u:null, v:null, loss:null, c:null};
     });
-    const scored=rows.slice(2), sum=scored.reduce((s,r)=>s+r.loss,0);
-    const missing=scored.filter(r=>r.missing), distance=Math.sqrt(sum/7);
-    scored.forEach(r=>{r.c=sum>0?100*r.loss/sum:null;});
-    return {energy,rows,sum,distance,missing,available:7-missing.length,observedSquared:scored.filter(r=>!r.missing).reduce((s,r)=>s+r.loss,0)/7,missingSquared:missing.length/7};
+    const missingEnergy = rows.filter(row => row.required && row.missing);
+    const energy = missingEnergy.length ? null : 9*amounts[0] + 4*amounts[1] + 4*amounts[2];
+    if (energy !== null && !Number.isFinite(energy)) throw new Error('La energía excede el rango numérico.');
+    const scored = rows.filter(row => row.group);
+    const missing = scored.filter(row => row.missing);
+    const profile = {energy, rows, missing, missingEnergy, available:scored.length-missing.length,
+                     sum:null, distance:null, observedSquared:null, missingSquared:null};
+    if (energy === null || energy === 0) return profile;
+    for (const row of rows) {
+      if (row.missing) {
+        row.v = 0;
+        row.loss = 1;
+        continue;
+      }
+      row.q = row.p / (energy/2000);
+      if (!Number.isFinite(row.q)) throw new Error('La densidad excede el rango numérico. Revisa cantidades y unidades.');
+      if (!row.group) {
+        row.loss = 0;
+        continue;
+      }
+      row.u = row.group === 'B' ? Math.max(0,1-row.q) : Math.max(0,row.q-1);
+      const exponent = -row.u*row.u;
+      row.v = Math.exp(exponent);
+      row.loss = Math.expm1(exponent)**2;
+    }
+    const sum = scored.reduce((total,row) => total+row.loss,0);
+    for (const row of scored) row.c = sum === 0 ? null : 100*row.loss/sum;
+    return {...profile, sum, distance:Math.sqrt(sum/scored.length),
+            observedSquared:scored.filter(row => !row.missing).reduce((total,row) => total+row.loss,0)/scored.length,
+            missingSquared:missing.length/scored.length};
+  }
+
+  function calculateProfile(amounts) {
+    const profile = analyzeLabel(amounts);
+    if (profile.distance === null) throw new Error(energyReason(profile));
+    return profile;
+  }
+  function energyReason(profile) {
+    if (profile.missingEnergy.length) {
+      return 'Faltan datos para estimar la energía ('+profile.missingEnergy.map(n=>n.name.toLowerCase()).join(', ')+').';
+    }
+    return 'La energía estimada es cero. Para calcular densidades se necesita una energía positiva.';
   }
   // Pure calculation functions are also accessible for independent verification.
-  if (typeof module !== 'undefined' && module.exports) {module.exports={NUTRIENTS,parseDecimal,convertUnit,calculateProfile};return;}
+  if (typeof module !== 'undefined' && module.exports) {module.exports={NUTRIENTS,parseDecimal,convertUnit,calculateProfile,analyzeLabel};return;}
   const $=id=>document.getElementById(id);
   const format=(n,d=4)=>Number(n).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
   let current=null;
@@ -199,12 +249,17 @@ window.typesetCalculatorMath=function(nodes){
   NUTRIENTS.forEach((n,i)=>{
     const row=element('div',undefined,'nutrient-row');
     const label=element('label',n.name);label.htmlFor=n.id;
+    if(n.id==='protein')label.append(element('small','Energía y valoración'));
     if(n.id==='sugar')label.append(element('small','Usa azúcares añadidos, no totales.'));
-    const input=element('input');input.id=n.id;input.type='text';input.inputMode='decimal';input.autocomplete='off';input.placeholder=n.required?'Obligatorio':'ND';input.setAttribute('aria-describedby','entry-help');if(n.required){input.required=true;input.setAttribute('aria-required','true');}
+    const input=element('input');input.id=n.id;input.type='text';input.inputMode='decimal';input.autocomplete='off';input.placeholder='Cantidad o ND';input.setAttribute('aria-describedby','entry-help');
     const units=element('select');units.id=n.id+'-unit';units.setAttribute('aria-label','Unidad de '+n.name.toLowerCase());
     [['g','g'],['mg','mg'],['ug','µg']].forEach(([value,title])=>{const option=element('option',title);option.value=value;units.append(option);});units.value=n.unit;
+    const choice = element('option',n.name);
+    choice.value = n.id;
+    $('explore-nutrient').append(choice);
     row.append(label,input,units);$(i<3?'energy-fields':'scored-fields').append(row);
   });
+  $('explore-nutrient').value='calcium';
   function mathText(target,text) {
     if(window.MathJax&&typeof MathJax.typesetClear==='function')MathJax.typesetClear([target]);
     target.replaceChildren();
@@ -216,9 +271,10 @@ window.typesetCalculatorMath=function(nodes){
   }
   function invalidate() {
     const hadResult=current!==null;
+    $('explore').hidden=true;
     current=null;$('result-content').hidden=true;$('calculation-details').hidden=true;$('result-empty').hidden=false;
     $('form-errors').hidden=true;
-    if(hadResult){$('empty-copy').textContent='Los datos cambiaron. Pulsa «Calcular distancia» para actualizar el resultado.';$('announcement').textContent='Datos modificados. El resultado anterior se ha retirado.';}
+    if(hadResult){$('empty-copy').textContent='Los datos cambiaron. Pulsa «Calcular resultado» para actualizar el resultado.';$('announcement').textContent='Datos modificados. El resultado anterior se ha retirado.';}
   }
   $('nutrition-form').addEventListener('input',event=>{event.target.removeAttribute('aria-invalid');invalidate();});
   $('nutrition-form').addEventListener('change',invalidate);
@@ -232,55 +288,125 @@ window.typesetCalculatorMath=function(nodes){
     const errors=[],amounts=[];
     NUTRIENTS.forEach(n=>{
       $(n.id).removeAttribute('aria-invalid');
-      try {const raw=parseDecimal($(n.id).value);if(raw===null&&n.required)throw new Error('Este dato es obligatorio.');const value=raw===null?null:convertUnit(raw,$(n.id+'-unit').value,n.unit);if(value!==null&&!Number.isFinite(value))throw new Error('Revisa la cantidad y su unidad.');amounts.push(value);}catch(error){errors.push({id:n.id,message:n.name+': '+error.message});amounts.push(null);}
+      try {const raw=parseDecimal($(n.id).value);const value=raw===null?null:convertUnit(raw,$(n.id+'-unit').value,n.unit);if(value!==null&&!Number.isFinite(value))throw new Error('Revisa la cantidad y su unidad.');amounts.push(value);}catch(error){errors.push({id:n.id,message:n.name+': '+error.message});amounts.push(null);}
     });
     let declared=null; $('declared-energy').removeAttribute('aria-invalid');
     try {declared=parseDecimal($('declared-energy').value);if(declared!==null&&$('declared-unit').value==='kJ')declared/=4.184;}catch(error){errors.push({id:'declared-energy',message:'Energía declarada: '+error.message});}
     if(errors.length){showErrors(errors);return;}
-    let result;try {result=calculateProfile(amounts);}catch(error){showErrors([{id:'fat',message:error.message}]);return;}
+    if (amounts.every(v=>v===null) && declared===null && !NUTRIENTS.some(n=>$(n.id).value.trim().toUpperCase()==='ND')) {
+      showErrors([{id:'fat',message:'Escribe una cantidad de la etiqueta o indica ND para analizar el registro.'}]); return;
+    }
+    let result;try {result=analyzeLabel(amounts);}catch(error){showErrors([{id:'fat',message:error.message}]);return;}
     current={...result,product:$('product').value.trim()||'Alimento sin nombre',portion:$('portion').value.trim()||'Porción no especificada',declared,original:NUTRIENTS.map(n=>({value:$(n.id).value.trim(),unit:$(n.id+'-unit').value}))};
     render(current);
     $('result').focus({preventScroll:true});$('result').scrollIntoView({behavior:'auto',block:'nearest'});
-    $('announcement').textContent='Distancia calculada: '+format(current.distance)+'. Datos disponibles: '+current.available+' de 7.';
+    $('announcement').textContent = current.distance === null
+      ? 'Lectura parcial. '+energyReason(current)
+      : 'Distancia calculada: '+format(current.distance)+'. Datos disponibles: '+current.available+' de 7.';
+
   });
   function render(r) {
     $('result-empty').hidden=true;$('result-content').hidden=false;$('calculation-details').hidden=false;
-    $('distance').textContent=format(r.distance);$('rounding-note').hidden=!(r.distance>0&&r.distance<0.0001);
-    $('result-product').textContent=r.product;$('result-portion').textContent=r.portion;
-    $('estimated-energy').textContent=format(r.energy,1)+' kcal';$('availability').textContent=r.available+' de 7';
-    $('declared-result').hidden=r.declared===null;if(r.declared!==null)$('declared-result').textContent='Energía declarada: '+format(r.declared,1)+' kcal. Se conserva como dato de la etiqueta.';
-    $('missing-note').hidden=r.missing.length===0;
-    if(r.missing.length)mathText($('missing-note'),'ND: '+r.missing.map(n=>n.name.toLowerCase()).join(', ')+'. Cada uno recibe vᵢ = 0 por ausencia de información.');
-    $('observed-squared').textContent=format(r.observedSquared,6);$('missing-squared').textContent=format(r.missingSquared,6);
+    const complete = r.distance !== null;
+    $('distance').textContent = complete ? format(r.distance) : 'Pendiente';
+    $('distance').classList.toggle('pending',!complete);
+    $('metric-caption').textContent = complete ? 'Adimensional · cuatro decimales' : 'Lectura parcial de la etiqueta';
+    $('rounding-note').hidden = !(complete && r.distance>0 && r.distance<0.0001);
+    $('result-product').textContent=r.product;
+    $('result-portion').textContent=r.portion;
+    $('estimated-energy').textContent=r.energy===null ? 'Sin calcular' : format(r.energy,1)+' kcal';
+    $('availability').textContent=r.available+' de 7';
+    $('declared-result').hidden=r.declared===null;
+    if(r.declared!==null) $('declared-result').textContent='Energía declarada: '+format(r.declared,1)+' kcal. Se conserva como dato de la etiqueta.';
+    $('interpretation').textContent=complete
+      ? 'Una distancia menor expresa mayor cercanía al objetivo del proyecto.'
+      : energyReason(r)+' En la tabla puedes leer las proporciones de los nutrientes informados.';
+    $('missing-note').hidden=!complete || r.missing.length===0;
+    if (complete && r.missing.length) {
+      const floor=Math.sqrt(r.missingSquared);
+      mathText($('missing-note'),'ND: '+r.missing.map(n=>n.name.toLowerCase()).join(', ')+
+        '. Cada ausencia recibe vᵢ = 0 y aporta 1/7 a d². Por sí solas, estas ausencias fijan una cota inferior para la distancia de '+format(floor)+'.');
+    }
+    $('decomposition').hidden=!complete;
+    if (complete) {
+      $('observed-squared').textContent=format(r.observedSquared,6);
+      $('missing-squared').textContent=format(r.missingSquared,6);
+    }
     const warnings=[];
-    if(r.rows[7].a!==null&&r.rows[7].a>r.rows[0].a)warnings.push('La grasa saturada supera a la grasa total. Verifica las unidades, la porción y el redondeo de la etiqueta.');
-    if(r.rows[8].a!==null&&r.rows[8].a>r.rows[1].a)warnings.push('Los azúcares añadidos superan a los carbohidratos totales. Verifica los datos y la porción.');
-    if(r.rows[3].a!==null&&r.rows[3].a>r.rows[1].a)warnings.push('La fibra supera a los carbohidratos totales. Revisa que hayas utilizado carbohidratos totales y la misma porción.');
+    if(r.rows[7].a!==null&&r.rows[0].a!==null&&r.rows[7].a>r.rows[0].a)warnings.push('La grasa saturada supera a la grasa total. Verifica las unidades, la porción y el redondeo de la etiqueta.');
+    if(r.rows[8].a!==null&&r.rows[1].a!==null&&r.rows[8].a>r.rows[1].a)warnings.push('Los azúcares añadidos superan a los carbohidratos totales. Verifica los datos y la porción.');
+    if(r.rows[3].a!==null&&r.rows[1].a!==null&&r.rows[3].a>r.rows[1].a)warnings.push('La fibra supera a los carbohidratos totales. Revisa que hayas utilizado carbohidratos totales y la misma porción.');
     $('warnings').hidden=warnings.length===0;$('warnings').replaceChildren();
     if(warnings.length){$('warnings').append(element('strong','Datos para revisar'));const list=element('ul');warnings.forEach(w=>list.append(element('li',w)));$('warnings').append(list);}
     const body=$('results-body');body.replaceChildren();
     r.rows.forEach(row=>{
       const tr=element('tr',undefined,row.missing?'nd-row':'');
       const name=element('th',row.name);name.scope='row';tr.append(name);
-      const values=[row.missing?'ND':format(row.a)+' '+row.unit,format(row.reference,0)+' '+row.unit,row.missing?'ND':format(row.p),row.missing?'ND':format(100*row.p,2)+' %',row.missing?'ND':format(row.q),!row.group?'—':row.missing?'ND':format(row.u),!row.group?'—':format(row.v),!row.group?'—':row.c===null?'No definida':format(row.c,2)];
+      const q = !complete ? 'Sin cálculo' : row.missing ? 'ND' : format(row.q);
+      const u = !row.group ? '—' : !complete ? 'Sin cálculo' : row.missing ? 'ND' : format(row.u);
+      const v = !row.group ? '—' : !complete ? 'Sin cálculo' : format(row.v);
+      const c = !row.group ? '—' : !complete ? 'Sin cálculo' : row.c===null ? 'No definida' : format(row.c,2);
+      const values=[row.missing?'ND':format(row.a)+' '+row.unit,format(row.reference,0)+' '+row.unit,
+        row.missing?'ND':format(row.p),row.missing?'ND':format(100*row.p,2)+' %',q,u,v,c];
       values.forEach(v=>tr.append(element('td',v,v==='ND'?'missing':'')));body.append(tr);
     });
-    mathText($('contribution-note'),r.sum===0?'La distancia es cero: todas las desviaciones son cero y las contribuciones porcentuales cᵢ no están definidas.':'Las contribuciones cᵢ corresponden a d². Las filas ND representan penalizaciones por ausencia de información. Su suma puede diferir ligeramente del 100 % por el redondeo. El símbolo — indica que el nutriente no recibe una valoración propia.');
+    mathText($('contribution-note'),!complete?'ND indica una cantidad que la etiqueta no informa. Sin cálculo indica que falta una energía positiva para continuar. — indica que la fila no se valora.':r.sum===0?'La distancia es cero: todas las desviaciones son cero y las contribuciones porcentuales cᵢ no están definidas.':'Las contribuciones cᵢ corresponden a d². Las filas ND representan penalizaciones por ausencia de información. Su suma puede diferir ligeramente del 100 % por el redondeo. El símbolo — indica que el nutriente no recibe una valoración propia.');
+    $('explore').hidden=!complete;
+    if (complete) renderComparison();
   }
-  $('example-btn').addEventListener('click',()=>{
+
+  function renderComparison() {
+    if (!current || current.distance === null) return;
+    const index=NUTRIENTS.findIndex(n=>n.id===$('explore-nutrient').value);
+    const nutrient=NUTRIENTS[index];
+    const body=$('explore-body');
+    body.replaceChildren();
+    $('explore-caption').textContent='Tres lecturas de '+nutrient.name.toLowerCase()+' por porción.';
+    const amounts=current.rows.map(row=>row.a);
+    for (const [label,value] of [['Etiqueta introducida',amounts[index]],['Cero declarado',0],['Dato omitido',null]]) {
+      const candidate=amounts.slice();
+      candidate[index]=value;
+      const tr=element('tr');
+      const heading=element('th',label);
+      heading.scope='row';tr.append(heading);
+      let trial;
+      try { trial=analyzeLabel(candidate); }
+      catch (error) {
+        const cell=element('td',error.message);cell.colSpan=5;tr.append(cell);body.append(tr);continue;
+      }
+      const row=trial.rows[index];
+      const fields=[value===null?'ND':format(value,2)+' '+row.unit,
+        trial.energy===null?'Sin calcular':format(trial.energy,1)+' kcal',
+        trial.distance===null?'Sin cálculo':row.q===null?'ND':format(row.q),
+        !row.group?'—':row.v===null?'Sin cálculo':format(row.v),
+        trial.distance===null?'Pendiente':format(trial.distance)];
+      fields.forEach(text=>tr.append(element('td',text)));body.append(tr);
+    }
+    $('explore-reading').textContent=nutrient.required
+      ? 'Esta fila interviene en la energía. Un cero declarado permite rehacer el cálculo si queda energía positiva. Con ND la distancia queda pendiente.'
+      : 'Al omitir esta fila, su cantidad sigue siendo desconocida y la valoración vale cero. Las otras seis valoraciones se conservan.';
+  }
+  $('explore-nutrient').addEventListener('change',renderComparison);
+
+  function loadExample(values,name,portion) {
     $('nutrition-form').reset();NUTRIENTS.forEach(n=>{$(n.id+'-unit').value=n.unit;$(n.id).removeAttribute('aria-invalid');});
-    [6,20,5,3,150,2,250,2,4].forEach((v,i)=>{$(NUTRIENTS[i].id).value=String(v);});
-    $('product').value='Ejemplo simulado';$('portion').value='Una porción del ejemplo';$('declared-energy').value='';invalidate();
-    $('nutrition-form').requestSubmit();
-  });
+    values.forEach((v,i)=>{$(NUTRIENTS[i].id).value=String(v);});
+    $('product').value=name;$('portion').value=portion;$('declared-energy').value='';
+    $('declared-energy').removeAttribute('aria-invalid');
+    $('explore-nutrient').value='calcium';
+    invalidate();$('nutrition-form').requestSubmit();
+  }
+  $('example-btn').addEventListener('click',()=>loadExample([6,20,5,3,150,2,250,2,4],'Ejemplo simulado','Una porción del ejemplo'));
+  $('book-btn').addEventListener('click',()=>loadExample([8,27,5,2.1,40,2,460,3,6],'Pasabocas del libro','50 g'));
   $('clear-btn').addEventListener('click',()=>{
-    $('nutrition-form').reset();NUTRIENTS.forEach(n=>{$(n.id+'-unit').value=n.unit;$(n.id).removeAttribute('aria-invalid');});$('declared-energy').removeAttribute('aria-invalid');invalidate();$('empty-copy').textContent='Completa los datos de la etiqueta y pulsa «Calcular distancia».';$('announcement').textContent='Formulario limpio.';$('product').focus();
+    $('nutrition-form').reset();NUTRIENTS.forEach(n=>{$(n.id+'-unit').value=n.unit;$(n.id).removeAttribute('aria-invalid');});$('declared-energy').removeAttribute('aria-invalid');invalidate();$('empty-copy').textContent='Completa los datos de la etiqueta y pulsa «Calcular resultado».';$('announcement').textContent='Formulario limpio.';$('product').focus();
   });
   function csvCell(value) {let s=value===null?'ND':String(value);if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
   $('csv-btn').addEventListener('click',()=>{
     if(!current)return;const r=current;
-    const data=[['Producto',r.product],['Porción',r.portion],['Energía estimada (kcal)',r.energy],['Energía declarada (kcal)',r.declared],['Energía de referencia (kcal)',2000],['Distancia',r.distance],['Datos disponibles entre los siete valorados',r.available],['Aporte a d² de nutrientes informados',r.observedSquared],['Aporte a d² por datos ND',r.missingSquared],[],['Nutriente','Dato original','Unidad original','Cantidad en unidad de referencia','Unidad de referencia','Referencia','p_i','Porcentaje de referencia','q_i','u_i','v_i','Contribución a d² (%)','Estado']];
-    r.rows.forEach((row,i)=>data.push([row.name,r.original[i].value||'ND',r.original[i].unit==='ug'?'µg':r.original[i].unit,row.a,row.unit,row.reference,row.p,row.p===null?null:100*row.p,row.q,row.group?row.u:'No aplica',row.group?row.v:'No aplica',row.group?(row.c===null?'No definida':row.c):'No aplica',row.missing?'ND: penalización por ausencia de información':'Disponible']));
+    const complete=r.distance!==null;
+    const data=[['Producto',r.product],['Porción',r.portion],['Energía estimada (kcal)',r.energy],['Energía declarada (kcal)',r.declared],['Energía de referencia (kcal)',2000],['Distancia',complete?r.distance:'Pendiente'],['Datos disponibles entre los siete valorados',r.available],['Aporte a d² de nutrientes informados',complete?r.observedSquared:'Sin cálculo'],['Aporte a d² por datos ND',complete?r.missingSquared:'Sin cálculo'],[],['Nutriente','Dato original','Unidad original','Cantidad en unidad de referencia','Unidad de referencia','Referencia','p_i','Porcentaje de referencia','q_i','u_i','v_i','Contribución a d² (%)','Estado']];
+    r.rows.forEach((row,i)=>data.push([row.name,r.original[i].value||'ND',r.original[i].unit==='ug'?'µg':r.original[i].unit,row.a,row.unit,row.reference,row.p,row.p===null?null:100*row.p,complete?row.q:'Sin cálculo',row.group?(complete?row.u:'Sin cálculo'):'No aplica',row.group?(complete?row.v:'Sin cálculo'):'No aplica',row.group?(!complete?'Sin cálculo':row.c===null?'No definida':row.c):'No aplica',row.missing?(complete?'ND: penalización por ausencia de información':'ND'):'Disponible']));
     const blob=new Blob(['\uFEFF'+data.map(row=>row.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'});
     const url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download='distancia_nutricional.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
