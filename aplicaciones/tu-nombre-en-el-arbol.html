@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu nombre en el árbol · Andrés M. Salazar</title>
-<meta name="application-version" content="11">
-<meta name="entrega-https" content="">
+<meta name="application-version" content="12">
 <meta name="description" content="Escribe un nombre y descubre su geometría. Crea una bola de Navidad calada y una tarjeta con tu propia dedicatoria.">
 <meta name="theme-color" content="#fbfaf5">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMyAtMjMgNDYgNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1MmEzMiIgc3Ryb2tlLXdpZHRoPSIyLjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDApIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoNDUpIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoOTApIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSIgZD0iTTAgMFYtMjFNLTQgLTE3IDAgLTEzIDQgLTE3TS02IC0xMiAwIC02IDYgLTEyIiAvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiIGQ9Ik0wIDBWLTIxTS00IC0xNyAwIC0xMyA0IC0xN00tNiAtMTIgMCAtNiA2IC0xMiIgLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgyMjUpIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIgZD0iTTAgMFYtMjFNLTQgLTE3IDAgLTEzIDQgLTE3TS02IC0xMiAwIC02IDYgLTEyIiAvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDMxNSkiIGQ9Ik0wIDBWLTIxTS00IC0xNyAwIC0xMyA0IC0xN00tNiAtMTIgMCAtNiA2IC0xMiIgLz48L3N2Zz4=">
@@ -413,8 +412,13 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
 #sharing #sharedText bdi{display:block;font-size:.86rem;margin-top:4px}
 #sharing #saveShare.alternateLink{min-height:40px;text-decoration:underline;text-underline-offset:3px}
 #saveShare[aria-disabled=true]{opacity:.5}
-#socialNote{margin:7px 2px 0;font-size:.82rem;color:#475b50}
-#files #remoteNotice{border-left:3px solid #baa16c;padding:3px 10px;margin:12px 0;color:#435449}
+#sharing #androidOpen{display:flex;align-items:center;justify-content:center;text-decoration:none;gap:.5rem}
+#sharing #plainView{font-size:.93rem;min-height:38px;justify-self:center;text-decoration:underline;text-underline-offset:3px}
+#singleImage{padding:0;margin:auto;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#101613;border-radius:0;overflow:hidden}
+#singleImage::backdrop{background:#101613}
+#plainImage{display:block;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default}
+#plainImage[src]{cursor:zoom-out}
+#sharing #saveShare.alternateLink{font-size:.93rem;min-height:38px;justify-self:center}
 #sharing{gap:12px;text-align:center;justify-items:center}
 #sharing #sharedText:empty{display:none}
 #sharing #sharedText,.modalBox #returnNotice{padding:11px 14px;background:#eaf2eb;color:var(--ink);border-radius:12px;font-size:.92rem;line-height:1.42}
@@ -436,7 +440,7 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
 <body>
 <header>
  <div class="wrap bar">
-  <a class="brand volver-a-aplicaciones" href="https://www.amsrojas.com/aplicaciones/index.html" title="Volver a Aplicaciones" aria-label="Andrés M. Salazar · Volver a Aplicaciones"><svg class="flake" viewBox="-23 -23 46 46" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(45)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(90)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(135)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(180)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(225)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(270)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(315)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /></svg><div>Andrés M. Salazar<span>Geometría y diseño</span></div></a>
+  <a class="brand volver-a-aplicaciones" href="index.html" title="Volver a Aplicaciones" aria-label="Andrés M. Salazar · Volver a Aplicaciones"><svg class="flake" viewBox="-23 -23 46 46" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(45)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(90)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(135)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(180)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(225)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(270)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(315)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /></svg><div>Andrés M. Salazar<span>Geometría y diseño</span></div></a>
   <nav><button id="help" aria-label="Cómo funciona"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M9 9a3.06 3.06 0 1 1 4.6 2.7c-.9.47-1.6 1-1.6 2.3M12 17h.01"/></svg><span>Cómo funciona</span></button>
    <label class="locale" title="Idioma"><span id="flag" aria-hidden="true"></span><span id="localeCode">ES</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="lang" aria-label="Idioma"><option value="es" lang="es">Español</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="pt" value="pt">Português</option><option lang="ar" dir="rtl" value="ar">العربية</option></select></label>
   </nav>
@@ -491,14 +495,14 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
       <button id="adjustCard" class="link"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>Saludo y fondo</button>
      </div>
     </div>
-    <div class="actions"><button id="download" class="solid"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Descargar</button><button class="outline" id="share"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Compartir</button></div><p id="socialNote" hidden></p>
+    <div class="actions"><button id="download" class="solid"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Descargar</button><button class="outline" id="share"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Compartir</button></div>
   </section>
  </section>
  <aside class="mission" aria-labelledby="missionTitle">
   <span class="symbol" aria-hidden="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2.4 15.3 2.4 8.7A5.4 5.4 0 0 1 12 5.3a5.4 5.4 0 0 1 9.6 3.4C21.6 15.3 12 21 12 21Z"/></svg></span>
   <div class="missionCopy">
    <h2 id="missionTitle">Colabora con la creación de aplicaciones educativas gratis</h2>
-   <p>Tu aporte voluntario me ayuda a mantener y mejorar los talleres de geometría, diseño y animación. <a href="https://www.amsrojas.com/aplicaciones/index.html" target="_blank" rel="noopener">Conoce las aplicaciones</a></p>
+   <p>Tu aporte voluntario me ayuda a mantener y mejorar los talleres de geometría, diseño y animación. <a href="index.html" target="_blank" rel="noopener">Conoce las aplicaciones</a></p>
   </div>
   <button id="missionGift">Aportar</button>
  </aside>
@@ -528,7 +532,7 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
    <p id="downloadText"></p>
    <p class="small" role="status" id="returnNotice" hidden></p>
    <div id="freeBar"><span>Colabora con la creación de aplicaciones educativas gratis</span><button id="offerGift"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2.4 15.3 2.4 8.7A5.4 5.4 0 0 1 12 5.3a5.4 5.4 0 0 1 9.6 3.4C21.6 15.3 12 21 12 21Z"/></svg>Aportar</button></div>
-   <p id="remoteNotice" class="small" hidden></p>
+   
    <div id="options">
    <button id="pngBall"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 20 6-6 2 2 4-5 4 5"/></svg><span>Foto del adorno<small>PNG · 1800 × 1800 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
    <button id="pngCard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 7.8 6.2q1.2 1 2.4 0L21 6"/></svg><span>Tarjeta personalizada<small>PNG · 1728 × 2160 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
@@ -576,20 +580,22 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
     <img id="sharePreview" hidden alt="Imagen para guardar">
     <p id="fileMeta" class="small" dir="auto" hidden></p>
     <button id="pickFile" class="solid wide" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM12 9v8m-3-3 3 3 3-3"/></svg>Guardar como…</button>
-    <button id="renewFile" class="solid wide" hidden>Preparar de nuevo</button>
+    <a id="androidOpen" class="solid wide" hidden rel="noreferrer" referrerpolicy="no-referrer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M13 4h7v7m0-7L10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg>Continuar en Chrome</a>
     <a id="saveShare" referrerpolicy="no-referrer" class="solid wide" hidden download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span id="fileAction"></span></a>
     <button id="native" class="outline wide" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span id="nativeLabel">Compartir imagen</span></button>
+    <button id="plainView" class="link" hidden>Ver imagen completa</button>
     <p id="saveTip" class="small" hidden></p>
     <button id="backFormats" class="link" hidden>Otros formatos</button>
   </section>
   <section hidden id="data">
     <p>La geometría, los textos y los archivos se generan en tu dispositivo. El navegador recuerda el idioma que elegiste.</p>
     <p>La imagen compartida muestra los datos de la vista previa. Revisa los nombres, la fecha y el mensaje antes de enviarla.</p>
-    <p id="sessionText"></p><p id="remotePrivacy" hidden></p>
+    <p id="sessionText"></p><p id="linkPrivacy" hidden></p>
     <p>El aporte es opcional. Si decides aportar, el portal de pago solicita los datos necesarios en su propia página. El taller no le envía el nombre del adorno, la fecha ni tu mensaje.</p>
   </section>
  </div>
 </dialog>
+<dialog id="singleImage" aria-label="Toca para volver"><img id="plainImage" alt=""></dialog>
 <dialog id="zoom" aria-label="Vista ampliada"><button class="glass" id="quit" aria-label="Cerrar vista ampliada"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button><canvas id="big"></canvas></dialog>
 <template id="tic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" stroke-width="2.5"/></svg></template>
 <section id="printArea"></section>
@@ -10733,40 +10739,12 @@ const strings={
   "Baixe o arquivo e compartilhe pelo dispositivo.",
   "يمكنك تنزيل الملف ومشاركته من جهازك."
  ],
- "transferNote": [
-  "Al elegir PNG, SVG o STL, el archivo se envía a Cloudflare para descargarlo. El enlace caduca en 5 minutos.",
-  "When you choose PNG, SVG or STL, the file is sent to Cloudflare for download. The link expires in 5 minutes.",
-  "Si vous choisissez PNG, SVG ou STL, le fichier est envoyé à Cloudflare pour le téléchargement. Le lien expire après 5 minutes.",
-  "Ao escolher PNG, SVG ou STL, o arquivo é enviado à Cloudflare para download. O link expira em 5 minutos.",
-  "عند اختيار PNG أو SVG أو STL يُرسَل الملف إلى Cloudflare لتنزيله. تنتهي صلاحية الرابط بعد ٥ دقائق."
- ],
  "transferPrivacy": [
-  "En este navegador, al elegir PNG, SVG o STL, el archivo con los textos visibles se envía a Cloudflare. Se guarda cifrado temporalmente. Quien tenga el enlace podrá descargarlo durante 5 minutos. Después caduca y se programa el borrado.",
-  "In this browser, selecting PNG, SVG or STL sends the file, including visible text, to Cloudflare. It is temporarily stored in encrypted form. Anyone with the link can download it for 5 minutes. The link then expires and the file is scheduled for deletion.",
-  "Ici, le choix de PNG, SVG ou STL envoie le fichier avec les textes visibles à Cloudflare. Le stockage est temporaire et chiffré. Toute personne ayant le lien peut télécharger le fichier pendant 5 minutes. Le lien expire ensuite et la suppression est programmée.",
-  "Neste navegador, ao escolher PNG, SVG ou STL, o arquivo com o texto visível é enviado à Cloudflare. O armazenamento é temporário e criptografado. Quem tiver o link poderá baixar o arquivo por 5 minutos. Depois, o link expira e a exclusão fica agendada.",
-  "عند اختيار PNG أو SVG أو STL في هذا المتصفح يُرسَل الملف بنصوصه الظاهرة إلى Cloudflare ويُخزّن مؤقتًا بشكل مشفّر. يستطيع أي شخص يحمل الرابط تنزيل الملف خلال ٥ دقائق، ثم تنتهي صلاحية الرابط ويُجدول حذف الملف."
- ],
- "connecting": [
-  "Preparando la descarga…",
-  "Preparing the download…",
-  "Préparation du téléchargement…",
-  "Preparando o download…",
-  "جارٍ تجهيز التنزيل…"
- ],
- "networkError": [
-  "No se pudo preparar la descarga. Revisa tu conexión y vuelve a intentarlo.",
-  "Could not prepare the download. Check your connection and try again.",
-  "Téléchargement indisponible. Vérifiez votre connexion et réessayez.",
-  "Não foi possível preparar o download. Confira a conexão e tente novamente.",
-  "تعذّر تجهيز التنزيل. تحقق من الاتصال وحاول مجددًا."
- ],
- "renew": [
-  "Preparar de nuevo",
-  "Try again",
-  "Réessayer",
-  "Tentar novamente",
-  "حاول مجددًا"
+  "Al continuar en Chrome, el enlace lleva los datos del diseño, incluidos los textos visibles. Evita compartirlo si son privados. La página retira esos datos de la dirección al recibirlos.",
+  "When you continue in Chrome the link contains the design and its visible text. Keep it private. The page clears those details from the address when it opens.",
+  "Le lien vers Chrome contient le motif et vos textes. Gardez-le privé. Ces informations sont retirées de l’adresse à l’ouverture.",
+  "O link para o Chrome inclui o desenho e os textos visíveis. Mantenha-o privado. A página retira esses dados do endereço ao abrir.",
+  "يشمل رابط Chrome التصميم ونصوصه. احتفظ بخصوصيته. تُزال البيانات من العنوان عند فتح الصفحة."
  ],
  "saveAs": [
   "Guardar como…",
@@ -10845,12 +10823,47 @@ const strings={
   "Não foi possível abrir o seletor. Use o download direto.",
   "تعذّر فتح منتقي الملفات. استخدم التنزيل المباشر."
  ],
- "socialNote": [
-  "Al compartir, se guarda una copia en Cloudflare durante 5 minutos.",
-  "Sharing stores a copy on Cloudflare for 5 minutes.",
-  "Le partage conserve une copie sur Cloudflare pendant 5 minutes.",
-  "Ao compartilhar, uma cópia fica na Cloudflare por 5 minutos.",
-  "عند المشاركة تُحفظ نسخة على Cloudflare لمدة ٥ دقائق."
+ "openChrome": [
+  "Continuar en Chrome",
+  "Continue in Chrome",
+  "Continuer dans Chrome",
+  "Continuar no Chrome",
+  "المتابعة في Chrome"
+ ],
+ "toChrome": [
+  "Abre el diseño en Chrome para guardarlo con tus textos.",
+  "Open the design in Chrome to save it with your text.",
+  "Ouvrez la création dans Chrome pour l’enregistrer avec vos textes.",
+  "Abra o desenho no Chrome para salvar com seus textos.",
+  "افتح التصميم في Chrome لحفظه مع النصوص."
+ ],
+ "igMenu": [
+  "Si sigues en Instagram, toca ⋯ y elige «Abrir en navegador externo».",
+  "Still in Instagram? Tap ⋯ and choose Open in external browser.",
+  "Dans Instagram, touchez ⋯ et choisissez « Ouvrir dans le navigateur externe ».",
+  "Se ainda estiver no Instagram, toque em ⋯ e escolha Abrir no navegador externo.",
+  "إذا بقيت في إنستغرام، اضغط على ⋯ واختر الفتح في متصفح خارجي."
+ ],
+ "usePhone": [
+  "Elige dónde guardar o enviar el archivo.",
+  "Choose where to save or send the file.",
+  "Choisissez où enregistrer ou envoyer le fichier.",
+  "Escolha onde salvar ou enviar o arquivo.",
+  "اختر مكان حفظ الملف أو إرساله."
+ ],
+ "plain": [
+  "Ver imagen completa",
+  "View full image",
+  "Voir l’image entière",
+  "Ver imagem inteira",
+  "عرض الصورة كاملة"
+ ],
+ "returnPlain": [
+  "Toca para volver",
+  "Tap to return",
+  "Touchez pour revenir",
+  "Toque para voltar",
+  "اضغط للعودة"
  ]
 };
 const langs=['es','en','fr','pt','ar'];
@@ -10935,7 +10948,7 @@ for(const b of document.querySelectorAll('[data-dismiss]'))b.onclick=close;
 for(const el of [$('modal'),$('zoom')])el.onclick=e=>{if(e.target!==el)return;let r=el.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()};
 $('help').onclick=()=>modal('info',tr('help'));
 $('privacy').onclick=()=>{
- $('remotePrivacy').hidden=!service;$('remotePrivacy').textContent=tr('transferPrivacy');
+ $('linkPrivacy').hidden=!instagramAndroid;$('linkPrivacy').textContent=tr('transferPrivacy');
  modal('data',tr('privacy'))
 };
 function measured(){
@@ -11066,38 +11079,6 @@ $('zoom').addEventListener('close',()=>{if(!$('zoom').open)$('big').width=$('big
 // sin configurar y en el navegador normal se sigue trabajando localmente.
 const webView=/Instagram|IG_IAB/i.test(navigator.userAgent)||
  (/;\s*wv\)/i.test(navigator.userAgent)&&/^https:\/\/(?:[a-z0-9-]+\.)*instagram\.com\//i.test(document.referrer));
-const service=(()=>{
- const raw=document.querySelector('meta[name="entrega-https"]')?.content;
- if(!raw||!webView||location.protocol==='file:')return '';
- try{
-  const url=new URL(raw);
-  if(url.origin!==raw)return '';
-  if(url.protocol==='https:'||(url.hostname==='127.0.0.1'&&location.origin===raw))return raw
- }catch{}
- return ''
-})();
-let uploadJob=null;
-async function remoteLink(blob,kind){
- const route={share:mode==='card'?'saludo':'social',pngBall:'foto',pngCard:'tarjeta',cutout:'recorte',laser:'laser',stl:'modelo'}[kind];
- if(!route||!service)throw Error('file');
- const request=new AbortController();
- uploadJob=request;
- const timer=setTimeout(()=>request.abort(),45000);
- const before=Date.now();
- try{
-  const response=await fetch(service+'/preparar/'+route,{
-   method:'POST',body:blob,signal:request.signal,credentials:'omit',referrerPolicy:'no-referrer',
-   cache:'no-store',redirect:'error'
-  });
-  if(!response.ok)throw Error('transfer');
-  const data=await response.json();
-  if(!/^\/d\/[a-f0-9]{64}\/[A-Za-z-]+\.(png|svg|stl)$/.test(data.path))throw Error('transfer');
-  return {href:service+data.path,filename:data.path.split('/').pop(),until:before+290000}
- }finally{
-  clearTimeout(timer);
-  if(uploadJob===request)uploadJob=null
- }
-}
 // El selector escribe el Blob directamente. El enlace y el menú de compartir
 // son alternativas independientes y no confirman por sí mismos un guardado.
 const useTouch=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||window.innerWidth<=600;
@@ -11110,8 +11091,7 @@ function deliveryStatus(key='',kind='',name=''){
 }
 function resetDelivery(){
  ++deliveryId;
- if(uploadJob)uploadJob.abort();
- $('renewFile').hidden=true;$('renewFile').onclick=null;
+ clearTransfer();
  const old=deliveryURL;
  deliveryURL='';pendingFile=nativeFile=null;
  fileImage.removeAttribute('src');fileLink.removeAttribute('href');fileLink.removeAttribute('download');
@@ -11178,9 +11158,7 @@ pickFile.onclick=async()=>{
 fileLink.addEventListener('click',e=>{
  const job=pendingFile;
  if(!deliveryOpen(job)||pickFile.disabled){e.preventDefault();return}
- if(job.until&&Date.now()>job.until){
-  e.preventDefault();prepareFile(job.kind);return
- }
+
  deliveryStatus('checkFolder','',job.filename);
 });
 $('native').onclick=async()=>{
@@ -11191,7 +11169,7 @@ $('native').onclick=async()=>{
 };
 function configureSave(blob,filename,ext,sharing,kind){
  pendingFile={blob,filename,ext,kind};
- const touch=useTouch(),png=ext==='png',canPick=!webView&&touch&&window.isSecureContext&&typeof window.showSaveFilePicker==='function';
+ const touch=useTouch(),png=ext==='png',canPick=touch&&window.isSecureContext&&typeof window.showSaveFilePicker==='function';
  pickFile.hidden=!canPick;
 
  if(navigator.share&&navigator.canShare&&window.File){
@@ -11206,10 +11184,114 @@ function configureSave(blob,filename,ext,sharing,kind){
  }
  fileLink.className=canPick?'link alternateLink':'solid wide';
  $('fileAction').textContent=tr('download')+' '+ext.toUpperCase();
- const hint=service&&!sharing?'':canPick?tr('chooseFolder'):png&&touch?tr('touchHelp'):'';
+ const hint=canPick?tr('chooseFolder'):png&&touch?tr('touchHelp'):'';
  $('saveTip').textContent=[hint,sharing?tr('saveInfo'):''].filter(Boolean).join(' ');
  $('saveTip').hidden=!$('saveTip').textContent;
+ showMobileActions(pendingFile);
 }
+// El enlace solo se construye cuando la persona decide abrir Chrome.
+// Se omiten los parámetros de campañas, el estado del aporte y los campos ajenos al diseño.
+const chromeAction=$('androidOpen');
+const instagramAndroid=webView&&/Android/i.test(navigator.userAgent)&&location.protocol==='https:';
+let savedAddress='',destinationHash='',handoffTimer=0;
+function clearTransfer(){
+ clearTimeout(handoffTimer);
+ if(savedAddress&&location.hash===destinationHash){
+  try{history.replaceState(history.state,'',savedAddress)}catch{}
+ }
+ savedAddress=destinationHash='';
+ chromeAction.hidden=$('plainView').hidden=true;
+ chromeAction.removeAttribute('href');
+ if($('singleImage').open)$('singleImage').close();
+ $('plainImage').removeAttribute('src')
+}
+function showMobileActions(job){
+ if(!webView)return;
+ const isImage=job.ext==='png';
+ $('plainView').hidden=!isImage;
+ const preferred=pickFile.hidden&&!nativeFile;
+ if(instagramAndroid){
+  chromeAction.href='#';
+  chromeAction.hidden=false;
+  chromeAction.className=preferred?'solid wide':'outline wide'
+ }
+ if(nativeFile&&pickFile.hidden)$('native').className='solid wide';
+ if(instagramAndroid||nativeFile||!pickFile.hidden)fileLink.className='link alternateLink';
+ let tip=instagramAndroid?tr('toChrome'):nativeFile?tr('usePhone'):tr('igMenu');
+ if(!pickFile.hidden)tip=tr('chooseFolder');
+ $('saveTip').textContent=[tip,job.kind==='share'?tr('saveInfo'):''].filter(Boolean).join(' ');
+ $('saveTip').hidden=false
+}
+$('plainView').onclick=()=>{
+ if(!deliveryOpen(pendingFile)||pendingFile.ext!=='png')return;
+ const image=$('plainImage');
+ image.src=fileImage.src;image.alt=fileImage.alt;
+ $('singleImage').showModal()
+};
+$('singleImage').onclick=()=>$('singleImage').close();
+$('singleImage').addEventListener('close',()=>{$('plainImage').removeAttribute('src')});
+chromeAction.addEventListener('click',ev=>{
+ const job=pendingFile;
+ if(!instagramAndroid||!deliveryOpen(job)||pickFile.disabled){ev.preventDefault();return}
+ try{
+  const dest=transferLink();
+  const target=new URL(dest);
+  if(target.origin!==location.origin||target.protocol!=='https:'||/[;#]/.test(target.pathname))throw Error();
+  if(!savedAddress)savedAddress=location.href;
+  destinationHash=target.hash;
+  try{history.replaceState(history.state,'',dest)}catch{}
+  // El fragmento viaja antes del marcador final que interpreta Android.
+  chromeAction.href='intent://'+target.host+target.pathname+target.hash+
+   '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(dest)+';end';
+  clearTimeout(handoffTimer);
+  handoffTimer=setTimeout(()=>{
+   if(!document.hidden&&deliveryOpen(job))deliveryStatus('igMenu')
+  },1400)
+ }catch{
+  ev.preventDefault();deliveryStatus('igMenu')
+ }
+});
+function transferLink(){
+ const kind=pendingFile?.kind||'';
+ const card=kind==='pngCard'||(kind==='share'&&mode==='card');
+ const keys=['name','year','lang','pattern','variant','density','color'];
+ if(card)keys.push('from','note','stock','greeting');
+ const data=Object.fromEntries(keys.map(k=>[k,state[k]]));
+ const raw=JSON.stringify({data,mode:card?'card':'ball',kind});
+ const bytes=new TextEncoder().encode(raw);
+ const payload=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ // Descartar identificadores de campañas. El fragmento queda fuera de la petición HTTP.
+ return location.origin+location.pathname+'#diseno='+payload
+}
+function takeTransfer(){
+ if(!location.hash.startsWith('#diseno='))return null;
+ const code=location.hash.slice(8);
+ try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+ try{
+  if(!/^[A-Za-z0-9_-]{1,4096}$/.test(code))return null;
+  const raw=atob(code.replaceAll('-','+').replaceAll('_','/'));
+  const {data,mode:requested,kind}=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(raw,ch=>ch.charCodeAt(0))));
+  if(!data||!['ball','card'].includes(requested)||!['','pngBall','pngCard','cutout','laser','stl','share'].includes(kind))return null;
+  if(!Number.isSafeInteger(data.variant)||data.variant<0||data.variant>1000000)return null;
+  for(const k of ['name','year','from','note','greeting']){
+   if(k in data&&(typeof data[k]!=='string'||data[k].length>$(k).maxLength))return null
+  }
+  if(!Number.isInteger(data.pattern)||!motifs[data.pattern]||!langs.includes(data.lang)||typeof data.year!=='string')return null;
+  if((kind==='pngCard'&&requested!=='card')||(requested==='card'&&kind!=='pngCard'&&kind!=='share'))return null;
+  const clean=recoverData(data);
+  if(!clean||!['pine','ivory','ruby','night'].includes(clean.stock))return null;
+  return {data:clean,mode:requested,kind}
+ }catch{return null}
+}
+function resumeTransfer(x){
+ state=x.data;
+ if(isSnow())lastFlake=state.pattern;else lastBall=state.pattern;
+ populate();show(x.mode);
+ if(!current)return;
+ if(x.kind)prepareFile(x.kind,false);
+ else $('download').click()
+}
+
 async function pngBlob(el){
  try{
   if(el.toBlob){
@@ -11239,7 +11321,7 @@ function stampCredit(el,asCard){
  ctx.shadowBlur=asCard?0:9;ctx.shadowColor='#000';
  ctx.fillText('amsrojas.com',600,el.height-(asCard?11:38));ctx.restore()
 }
-async function prepareFile(kind){
+async function prepareFile(kind,autoDownload=true){
  if(!current)return;
  resetDelivery();
  const id=deliveryId,sharing=kind==='share',png=!['laser','stl'].includes(kind);
@@ -11253,7 +11335,7 @@ async function prepareFile(kind){
  const heading=tr(sharing?(asCard?'shareCard':'shareBall'):png?'imageReady':'ready');
  modal('sharing',tr(sharing?(asCard?'shareCard':'shareBall'):'fileTitle'));
  $('close').focus({preventScroll:true});
- let temp,blob,dimensions='',remote=false;
+ let temp,blob,dimensions='';
  try{
   await new Promise(ok=>setTimeout(ok,24));
   if(!active())return;
@@ -11278,27 +11360,16 @@ async function prepareFile(kind){
    fileImage.src=url;fileImage.hidden=false
   }
   configureSave(blob,filename,ext,sharing,kind);
-  if(service){
-   remote=true;message.textContent=tr('connecting');
-   const result=await remoteLink(blob,kind);
-   if(!active())return;
-   pendingFile.until=result.until;pendingFile.filename=result.filename;
-   fileLink.href=result.href;fileLink.download=result.filename
-  }else{
-   fileLink.href=url;fileLink.download=filename
-  }
+  fileLink.href=url;fileLink.download=filename;
   const size=blob.size>=1e6?(blob.size/1e6).toLocaleString(state.lang,{maximumFractionDigits:1})+' MB':Math.ceil(blob.size/1000)+' kB';
   $('fileMeta').textContent=dimensions+size+' · '+ext.toUpperCase();
   $('fileMeta').hidden=false;fileLink.hidden=false;
   $('title').textContent=heading;message.textContent='';
   view.dataset.state='ready';$('backFormats').hidden=false;
-  if(!useTouch()&&!sharing&&!remote)fileLink.click()
+  if(autoDownload&&!webView&&!useTouch()&&!sharing)fileLink.click()
  }catch(e){
   if(active()){
-   view.dataset.state='error';message.textContent=tr(remote?'networkError':png?'fileFail':'fileError');$('backFormats').hidden=false;
-   if(remote){
-    $('renewFile').hidden=false;$('renewFile').onclick=()=>prepareFile(kind)
-   }
+   view.dataset.state='error';message.textContent=tr(png?'fileFail':'fileError');$('backFormats').hidden=false;
   }
  }finally{
   if(temp)temp.width=temp.height=1
@@ -11315,7 +11386,7 @@ $('download').onclick=()=>{
  if(!$('modal').open||$('sharing').hidden){
   $('returnNotice').hidden=true;$('freeBar').hidden=false
  }
- $('remoteNotice').hidden=!service;$('remoteNotice').textContent=tr('transferNote');
+
  $('downloadText').textContent=labelOf(state)+' · '+motifs[state.pattern].textContent.trim()+' · '+$('tone').textContent;
  $('options').prepend(mode==='card'?$('pngCard'):$('pngBall'));
  const hasMarks=/[\u064B-\u065F\u0670\u0640]/.test(state.name);
@@ -11345,7 +11416,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{if(current&&mode==='ball')drawS
 else window.addEventListener('resize',()=>{if(current&&mode==='ball')drawScene()});
 tree.onload=()=>{if(current)drawScene()};
 tree.onerror=()=>toast(tr('treeError'));
-bindText.push(()=>{$('socialNote').hidden=!service;$('socialNote').textContent=tr('socialNote')});
+
 bindLocale();setLanguage(defaultLocale());show('ball');
 Promise.all([document.fonts.load('400 40px Arabia','العربية'),document.fonts.load('italic 600 96px Garamond'),document.fonts.load('500 42px Sans'),tree.decode()]).then(()=>{if(current)drawScene()}).catch(()=>{});
 
@@ -11498,7 +11569,9 @@ function setupContributions(){
  });
  $('modal').addEventListener('close',()=>{if(!$('modal').open){clearLink();forgetEditor()}})
 }
-setupContributions();restoreEditor();
+setupContributions();
+const transferred=takeTransfer();
+if(transferred)resumeTransfer(transferred);else restoreEditor();
 </script>
 <script type="text/plain" id="licencias">Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
