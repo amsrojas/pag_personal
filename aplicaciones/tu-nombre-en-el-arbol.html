@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu nombre en el árbol · Andrés M. Salazar</title>
-<meta name="application-version" content="10">
+<meta name="application-version" content="11">
+<meta name="entrega-https" content="">
 <meta name="description" content="Escribe un nombre y descubre su geometría. Crea una bola de Navidad calada y una tarjeta con tu propia dedicatoria.">
 <meta name="theme-color" content="#fbfaf5">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMyAtMjMgNDYgNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1MmEzMiIgc3Ryb2tlLXdpZHRoPSIyLjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDApIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoNDUpIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoOTApIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSIgZD0iTTAgMFYtMjFNLTQgLTE3IDAgLTEzIDQgLTE3TS02IC0xMiAwIC02IDYgLTEyIiAvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiIGQ9Ik0wIDBWLTIxTS00IC0xNyAwIC0xMyA0IC0xN00tNiAtMTIgMCAtNiA2IC0xMiIgLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgyMjUpIiBkPSJNMCAwVi0yMU0tNCAtMTcgMCAtMTMgNCAtMTdNLTYgLTEyIDAgLTYgNiAtMTIiIC8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIgZD0iTTAgMFYtMjFNLTQgLTE3IDAgLTEzIDQgLTE3TS02IC0xMiAwIC02IDYgLTEyIiAvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDMxNSkiIGQ9Ik0wIDBWLTIxTS00IC0xNyAwIC0xMyA0IC0xN00tNiAtMTIgMCAtNiA2IC0xMiIgLz48L3N2Zz4=">
@@ -406,6 +407,14 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
   header a.volver-a-aplicaciones:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
 </style>
 <style>
+#sharedText{max-width:100%;overflow-wrap:anywhere}
+#sharing #sharedText[data-kind=error]{background:#ffede7;color:#882934}
+#sharing #sharedText[data-kind=ok]{border:1px solid #acccba}
+#sharing #sharedText bdi{display:block;font-size:.86rem;margin-top:4px}
+#sharing #saveShare.alternateLink{min-height:40px;text-decoration:underline;text-underline-offset:3px}
+#saveShare[aria-disabled=true]{opacity:.5}
+#socialNote{margin:7px 2px 0;font-size:.82rem;color:#475b50}
+#files #remoteNotice{border-left:3px solid #baa16c;padding:3px 10px;margin:12px 0;color:#435449}
 #sharing{gap:12px;text-align:center;justify-items:center}
 #sharing #sharedText:empty{display:none}
 #sharing #sharedText,.modalBox #returnNotice{padding:11px 14px;background:#eaf2eb;color:var(--ink);border-radius:12px;font-size:.92rem;line-height:1.42}
@@ -427,7 +436,7 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
 <body>
 <header>
  <div class="wrap bar">
-  <a class="brand volver-a-aplicaciones" href="index.html" title="Volver a Aplicaciones" aria-label="Andrés M. Salazar · Volver a Aplicaciones"><svg class="flake" viewBox="-23 -23 46 46" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(45)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(90)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(135)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(180)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(225)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(270)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(315)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /></svg><div>Andrés M. Salazar<span>Geometría y diseño</span></div></a>
+  <a class="brand volver-a-aplicaciones" href="https://www.amsrojas.com/aplicaciones/index.html" title="Volver a Aplicaciones" aria-label="Andrés M. Salazar · Volver a Aplicaciones"><svg class="flake" viewBox="-23 -23 46 46" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(0)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(45)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(90)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(135)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(180)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(225)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(270)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /><path transform="rotate(315)" d="M0 0V-21M-4 -17 0 -13 4 -17M-6 -12 0 -6 6 -12" /></svg><div>Andrés M. Salazar<span>Geometría y diseño</span></div></a>
   <nav><button id="help" aria-label="Cómo funciona"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M9 9a3.06 3.06 0 1 1 4.6 2.7c-.9.47-1.6 1-1.6 2.3M12 17h.01"/></svg><span>Cómo funciona</span></button>
    <label class="locale" title="Idioma"><span id="flag" aria-hidden="true"></span><span id="localeCode">ES</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="lang" aria-label="Idioma"><option value="es" lang="es">Español</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="pt" value="pt">Português</option><option lang="ar" dir="rtl" value="ar">العربية</option></select></label>
   </nav>
@@ -482,14 +491,14 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
       <button id="adjustCard" class="link"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>Saludo y fondo</button>
      </div>
     </div>
-    <div class="actions"><button id="download" class="solid"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Descargar</button><button class="outline" id="share"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Compartir</button></div>
+    <div class="actions"><button id="download" class="solid"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Descargar</button><button class="outline" id="share"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Compartir</button></div><p id="socialNote" hidden></p>
   </section>
  </section>
  <aside class="mission" aria-labelledby="missionTitle">
   <span class="symbol" aria-hidden="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2.4 15.3 2.4 8.7A5.4 5.4 0 0 1 12 5.3a5.4 5.4 0 0 1 9.6 3.4C21.6 15.3 12 21 12 21Z"/></svg></span>
   <div class="missionCopy">
    <h2 id="missionTitle">Colabora con la creación de aplicaciones educativas gratis</h2>
-   <p>Tu aporte voluntario me ayuda a mantener y mejorar los talleres de geometría, diseño y animación. <a href="index.html" target="_blank" rel="noopener">Conoce las aplicaciones</a></p>
+   <p>Tu aporte voluntario me ayuda a mantener y mejorar los talleres de geometría, diseño y animación. <a href="https://www.amsrojas.com/aplicaciones/index.html" target="_blank" rel="noopener">Conoce las aplicaciones</a></p>
   </div>
   <button id="missionGift">Aportar</button>
  </aside>
@@ -519,6 +528,7 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
    <p id="downloadText"></p>
    <p class="small" role="status" id="returnNotice" hidden></p>
    <div id="freeBar"><span>Colabora con la creación de aplicaciones educativas gratis</span><button id="offerGift"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2.4 15.3 2.4 8.7A5.4 5.4 0 0 1 12 5.3a5.4 5.4 0 0 1 9.6 3.4C21.6 15.3 12 21 12 21Z"/></svg>Aportar</button></div>
+   <p id="remoteNotice" class="small" hidden></p>
    <div id="options">
    <button id="pngBall"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 20 6-6 2 2 4-5 4 5"/></svg><span>Foto del adorno<small>PNG · 1800 × 1800 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
    <button id="pngCard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 7.8 6.2q1.2 1 2.4 0L21 6"/></svg><span>Tarjeta personalizada<small>PNG · 1728 × 2160 px</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
@@ -565,15 +575,17 @@ html[dir=rtl] #confirmGift .giftRecipient{text-align:left}
     <p id="sharedText" role="status" aria-live="polite"></p>
     <img id="sharePreview" hidden alt="Imagen para guardar">
     <p id="fileMeta" class="small" dir="auto" hidden></p>
-    <a id="saveShare" class="solid wide" hidden download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span id="fileAction"></span></a>
-    <button id="native" class="outline wide" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Compartir imagen</button>
+    <button id="pickFile" class="solid wide" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM12 9v8m-3-3 3 3 3-3"/></svg>Guardar como…</button>
+    <button id="renewFile" class="solid wide" hidden>Preparar de nuevo</button>
+    <a id="saveShare" referrerpolicy="no-referrer" class="solid wide" hidden download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span id="fileAction"></span></a>
+    <button id="native" class="outline wide" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span id="nativeLabel">Compartir imagen</span></button>
     <p id="saveTip" class="small" hidden></p>
     <button id="backFormats" class="link" hidden>Otros formatos</button>
   </section>
   <section hidden id="data">
     <p>La geometría, los textos y los archivos se generan en tu dispositivo. El navegador recuerda el idioma que elegiste.</p>
     <p>La imagen compartida muestra los datos de la vista previa. Revisa los nombres, la fecha y el mensaje antes de enviarla.</p>
-    <p id="sessionText"></p>
+    <p id="sessionText"></p><p id="remotePrivacy" hidden></p>
     <p>El aporte es opcional. Si decides aportar, el portal de pago solicita los datos necesarios en su propia página. El taller no le envía el nombre del adorno, la fecha ni tu mensaje.</p>
   </section>
  </div>
@@ -10659,18 +10671,18 @@ const strings={
   "عرض التنزيلات"
  ],
  "ready": [
-  "Archivo listo",
-  "File ready",
-  "Fichier prêt",
-  "Arquivo pronto",
-  "الملف جاهز"
+  "Guardar archivo",
+  "Save file",
+  "Enregistrer le fichier",
+  "Salvar arquivo",
+  "حفظ الملف"
  ],
  "imageReady": [
-  "Imagen lista",
-  "Image ready",
-  "Image prête",
-  "Imagem pronta",
-  "الصورة جاهزة"
+  "Guardar imagen",
+  "Save image",
+  "Enregistrer l’image",
+  "Salvar imagem",
+  "حفظ الصورة"
  ],
  "making": [
   "Preparando el archivo…",
@@ -10687,18 +10699,11 @@ const strings={
   "للحفظ في الصور أو المعرض، اضغط مطولًا على الصورة واختر حفظها."
  ],
  "checkFolder": [
-  "Busca el archivo en Descargas. Si no aparece, pulsa el botón para volver a intentarlo.",
-  "Check Downloads. If the file is missing, use the button to try again.",
-  "Consultez vos téléchargements. Si le fichier manque, utilisez le bouton pour réessayer.",
-  "Procure o arquivo em Downloads. Se não aparecer, toque no botão para tentar novamente.",
-  "ابحث عن الملف في التنزيلات. إن لم تجده، اضغط على الزر للمحاولة مجددًا."
- ],
- "retry": [
-  "Volver a descargar",
-  "Download again",
-  "Télécharger à nouveau",
-  "Baixar novamente",
-  "إعادة التنزيل"
+  "Revisa en Descargas si aparece el archivo.",
+  "Check Downloads for this file.",
+  "Vérifiez vos téléchargements.",
+  "Confira se o arquivo aparece em Downloads.",
+  "تحقق من وجود الملف في التنزيلات."
  ],
  "moreFiles": [
   "Otros formatos",
@@ -10727,6 +10732,125 @@ const strings={
   "Téléchargez le fichier pour le partager depuis votre appareil.",
   "Baixe o arquivo e compartilhe pelo dispositivo.",
   "يمكنك تنزيل الملف ومشاركته من جهازك."
+ ],
+ "transferNote": [
+  "Al elegir PNG, SVG o STL, el archivo se envía a Cloudflare para descargarlo. El enlace caduca en 5 minutos.",
+  "When you choose PNG, SVG or STL, the file is sent to Cloudflare for download. The link expires in 5 minutes.",
+  "Si vous choisissez PNG, SVG ou STL, le fichier est envoyé à Cloudflare pour le téléchargement. Le lien expire après 5 minutes.",
+  "Ao escolher PNG, SVG ou STL, o arquivo é enviado à Cloudflare para download. O link expira em 5 minutos.",
+  "عند اختيار PNG أو SVG أو STL يُرسَل الملف إلى Cloudflare لتنزيله. تنتهي صلاحية الرابط بعد ٥ دقائق."
+ ],
+ "transferPrivacy": [
+  "En este navegador, al elegir PNG, SVG o STL, el archivo con los textos visibles se envía a Cloudflare. Se guarda cifrado temporalmente. Quien tenga el enlace podrá descargarlo durante 5 minutos. Después caduca y se programa el borrado.",
+  "In this browser, selecting PNG, SVG or STL sends the file, including visible text, to Cloudflare. It is temporarily stored in encrypted form. Anyone with the link can download it for 5 minutes. The link then expires and the file is scheduled for deletion.",
+  "Ici, le choix de PNG, SVG ou STL envoie le fichier avec les textes visibles à Cloudflare. Le stockage est temporaire et chiffré. Toute personne ayant le lien peut télécharger le fichier pendant 5 minutes. Le lien expire ensuite et la suppression est programmée.",
+  "Neste navegador, ao escolher PNG, SVG ou STL, o arquivo com o texto visível é enviado à Cloudflare. O armazenamento é temporário e criptografado. Quem tiver o link poderá baixar o arquivo por 5 minutos. Depois, o link expira e a exclusão fica agendada.",
+  "عند اختيار PNG أو SVG أو STL في هذا المتصفح يُرسَل الملف بنصوصه الظاهرة إلى Cloudflare ويُخزّن مؤقتًا بشكل مشفّر. يستطيع أي شخص يحمل الرابط تنزيل الملف خلال ٥ دقائق، ثم تنتهي صلاحية الرابط ويُجدول حذف الملف."
+ ],
+ "connecting": [
+  "Preparando la descarga…",
+  "Preparing the download…",
+  "Préparation du téléchargement…",
+  "Preparando o download…",
+  "جارٍ تجهيز التنزيل…"
+ ],
+ "networkError": [
+  "No se pudo preparar la descarga. Revisa tu conexión y vuelve a intentarlo.",
+  "Could not prepare the download. Check your connection and try again.",
+  "Téléchargement indisponible. Vérifiez votre connexion et réessayez.",
+  "Não foi possível preparar o download. Confira a conexão e tente novamente.",
+  "تعذّر تجهيز التنزيل. تحقق من الاتصال وحاول مجددًا."
+ ],
+ "renew": [
+  "Preparar de nuevo",
+  "Try again",
+  "Réessayer",
+  "Tentar novamente",
+  "حاول مجددًا"
+ ],
+ "saveAs": [
+  "Guardar como…",
+  "Save as…",
+  "Enregistrer sous…",
+  "Salvar como…",
+  "حفظ باسم…"
+ ],
+ "chooseFolder": [
+  "Elige una carpeta y toca Guardar.",
+  "Choose a folder and tap Save.",
+  "Choisissez un dossier et touchez Enregistrer.",
+  "Escolha uma pasta e toque em Salvar.",
+  "اختر مجلدًا واضغط على حفظ."
+ ],
+ "nativeFile": [
+  "Compartir archivo",
+  "Share file",
+  "Partager le fichier",
+  "Compartilhar arquivo",
+  "مشاركة الملف"
+ ],
+ "saving": [
+  "Guardando y verificando…",
+  "Saving and checking…",
+  "Enregistrement et vérification…",
+  "Salvando e verificando…",
+  "جارٍ الحفظ والتحقق…"
+ ],
+ "verified": [
+  "Archivo guardado y verificado.",
+  "File saved and verified.",
+  "Fichier enregistré et vérifié.",
+  "Arquivo salvo e verificado.",
+  "تم حفظ الملف والتحقق منه."
+ ],
+ "incomplete": [
+  "La copia está incompleta. Prueba otra carpeta.",
+  "The copy is incomplete. Try another folder.",
+  "La copie est incomplète. Essayez un autre dossier.",
+  "A cópia está incompleta. Tente outra pasta.",
+  "النسخة غير مكتملة. اختر مجلدًا آخر."
+ ],
+ "notVerified": [
+  "Terminó la escritura. Revisa el archivo porque no se pudo verificar.",
+  "Writing finished. Please check the file as it could not be verified.",
+  "Écriture terminée. Vérifiez le fichier, la vérification automatique a échoué.",
+  "A gravação terminou. Confira o arquivo, pois não foi possível verificá-lo.",
+  "اكتملت الكتابة. افحص الملف إذ تعذّر التحقق منه."
+ ],
+ "cancelSave": [
+  "Se canceló el guardado.",
+  "Save canceled.",
+  "Enregistrement annulé.",
+  "Salvamento cancelado.",
+  "تم إلغاء الحفظ."
+ ],
+ "noRoom": [
+  "Falta espacio. Elige otra ubicación.",
+  "Not enough space. Choose another location.",
+  "Espace insuffisant. Choisissez un autre emplacement.",
+  "Sem espaço. Escolha outro local.",
+  "المساحة غير كافية. اختر موقعًا آخر."
+ ],
+ "writeFailed": [
+  "No se pudo guardar. Prueba otra carpeta.",
+  "Could not save. Try another folder.",
+  "Enregistrement impossible. Essayez un autre dossier.",
+  "Não foi possível salvar. Tente outra pasta.",
+  "تعذّر الحفظ. اختر مجلدًا آخر."
+ ],
+ "pickerFailed": [
+  "No se pudo abrir el selector de archivos. Usa la descarga directa.",
+  "The file picker could not open. Use the direct download.",
+  "Le sélecteur de fichiers est indisponible. Utilisez le téléchargement direct.",
+  "Não foi possível abrir o seletor. Use o download direto.",
+  "تعذّر فتح منتقي الملفات. استخدم التنزيل المباشر."
+ ],
+ "socialNote": [
+  "Al compartir, se guarda una copia en Cloudflare durante 5 minutos.",
+  "Sharing stores a copy on Cloudflare for 5 minutes.",
+  "Le partage conserve une copie sur Cloudflare pendant 5 minutes.",
+  "Ao compartilhar, uma cópia fica na Cloudflare por 5 minutos.",
+  "عند المشاركة تُحفظ نسخة على Cloudflare لمدة ٥ دقائق."
  ]
 };
 const langs=['es','en','fr','pt','ar'];
@@ -10803,14 +10927,17 @@ function modal(id,title){
  $('toast').hidden=true;
  for(let el of document.querySelectorAll('.modalBox>section'))el.hidden=el.id!==id;
  $('title').textContent=title;
- $('modal').showModal();$('modal').scrollTop=0;
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
 }
 function close(){ $('modal').close() }
 $('close').onclick=close;
 for(const b of document.querySelectorAll('[data-dismiss]'))b.onclick=close;
 for(const el of [$('modal'),$('zoom')])el.onclick=e=>{if(e.target!==el)return;let r=el.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()};
 $('help').onclick=()=>modal('info',tr('help'));
-$('privacy').onclick=()=>modal('data',tr('privacy'));
+$('privacy').onclick=()=>{
+ $('remotePrivacy').hidden=!service;$('remotePrivacy').textContent=tr('transferPrivacy');
+ modal('data',tr('privacy'))
+};
 function measured(){
  $('varNumber').textContent=state.variant?tr('variant')+' '+(state.variant+1):tr('original');
  $('original').disabled=!state.variant;
@@ -10935,31 +11062,154 @@ function renderCopy(el,asCard,quality=1728){
 $('expand').onclick=()=>{render();if(!current)return;renderCopy($('big'),mode==='card');$('zoom').showModal()};
 $('quit').onclick=()=>$('zoom').close();
 $('zoom').addEventListener('close',()=>{if(!$('zoom').open)$('big').width=$('big').height=1});
-// El archivo se prepara una sola vez. Tanto el enlace como la imagen y el
-// menú nativo usan sus mismos bytes. Ninguna ruta depende de un aporte.
+// La página instalada obtiene el dominio de su propia instancia. En el HTML
+// sin configurar y en el navegador normal se sigue trabajando localmente.
+const webView=/Instagram|IG_IAB/i.test(navigator.userAgent)||
+ (/;\s*wv\)/i.test(navigator.userAgent)&&/^https:\/\/(?:[a-z0-9-]+\.)*instagram\.com\//i.test(document.referrer));
+const service=(()=>{
+ const raw=document.querySelector('meta[name="entrega-https"]')?.content;
+ if(!raw||!webView||location.protocol==='file:')return '';
+ try{
+  const url=new URL(raw);
+  if(url.origin!==raw)return '';
+  if(url.protocol==='https:'||(url.hostname==='127.0.0.1'&&location.origin===raw))return raw
+ }catch{}
+ return ''
+})();
+let uploadJob=null;
+async function remoteLink(blob,kind){
+ const route={share:mode==='card'?'saludo':'social',pngBall:'foto',pngCard:'tarjeta',cutout:'recorte',laser:'laser',stl:'modelo'}[kind];
+ if(!route||!service)throw Error('file');
+ const request=new AbortController();
+ uploadJob=request;
+ const timer=setTimeout(()=>request.abort(),45000);
+ const before=Date.now();
+ try{
+  const response=await fetch(service+'/preparar/'+route,{
+   method:'POST',body:blob,signal:request.signal,credentials:'omit',referrerPolicy:'no-referrer',
+   cache:'no-store',redirect:'error'
+  });
+  if(!response.ok)throw Error('transfer');
+  const data=await response.json();
+  if(!/^\/d\/[a-f0-9]{64}\/[A-Za-z-]+\.(png|svg|stl)$/.test(data.path))throw Error('transfer');
+  return {href:service+data.path,filename:data.path.split('/').pop(),until:before+290000}
+ }finally{
+  clearTimeout(timer);
+  if(uploadJob===request)uploadJob=null
+ }
+}
+// El selector escribe el Blob directamente. El enlace y el menú de compartir
+// son alternativas independientes y no confirman por sí mismos un guardado.
 const useTouch=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||window.innerWidth<=600;
-let deliveryId=0,deliveryURL='',nativeFile=null;
-const fileLink=$('saveShare'),fileImage=$('sharePreview');
+let deliveryId=0,deliveryURL='',pendingFile=null,nativeFile=null;
+const fileLink=$('saveShare'),fileImage=$('sharePreview'),pickFile=$('pickFile');
+function deliveryStatus(key='',kind='',name=''){
+ const el=$('sharedText');
+ el.dataset.kind=kind;el.textContent=key?tr(key):'';
+ if(name){const f=document.createElement('bdi');f.textContent=name;el.append(' ',f)}
+}
 function resetDelivery(){
  ++deliveryId;
+ if(uploadJob)uploadJob.abort();
+ $('renewFile').hidden=true;$('renewFile').onclick=null;
  const old=deliveryURL;
- deliveryURL='';nativeFile=null;
+ deliveryURL='';pendingFile=nativeFile=null;
  fileImage.removeAttribute('src');fileLink.removeAttribute('href');fileLink.removeAttribute('download');
- fileImage.hidden=fileLink.hidden=$('native').hidden=$('fileMeta').hidden=$('saveTip').hidden=$('backFormats').hidden=true;
- $('sharedText').textContent='';
+ fileImage.hidden=fileLink.hidden=pickFile.hidden=$('native').hidden=$('fileMeta').hidden=$('saveTip').hidden=$('backFormats').hidden=true;
+ pickFile.disabled=$('native').disabled=$('backFormats').disabled=false;
+ fileLink.removeAttribute('aria-disabled');
+ deliveryStatus();
  if(old.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(old),45000)
 }
 $('modal').addEventListener('close',()=>{if(!$('modal').open)resetDelivery()});
 $('backFormats').onclick=()=>{resetDelivery();$('download').click();$('close').focus({preventScroll:true})};
-fileLink.addEventListener('click',()=>{
- $('sharedText').textContent=tr('checkFolder');$('fileAction').textContent=tr('retry')
+function deliveryOpen(job){
+ return job&&job===pendingFile&&$('modal').open&&!$('sharing').hidden
+}
+// Releer por bloques mantiene acotada la memoria adicional en el teléfono.
+async function sameContents(handle,original){
+ const saved=await handle.getFile();
+ if(saved.size!==original.size)return false;
+ const chunk=512*1024;
+ for(let pos=0;pos<original.size;pos+=chunk){
+  const [a,b]=await Promise.all([original,saved].map(file=>file.slice(pos,pos+chunk).arrayBuffer()));
+  const x=new Uint8Array(a),y=new Uint8Array(b);
+  if(x.length!==y.length)return false;
+  for(let i=0;i<x.length;i++)if(x[i]!==y[i])return false
+ }
+ return true
+}
+function lockSave(busy){
+ pickFile.disabled=$('native').disabled=$('backFormats').disabled=busy;
+ if(busy)fileLink.setAttribute('aria-disabled','true');
+ else fileLink.removeAttribute('aria-disabled')
+}
+pickFile.onclick=async()=>{
+ const job=pendingFile;
+ if(!deliveryOpen(job)||pickFile.disabled)return;
+ const {blob,filename,ext}=job;
+ const mime=blob.type.split(';')[0];
+ let handle,stream,closed=false;
+ lockSave(true);
+ try{
+  // Llamar al selector en el propio toque, antes de esperar otras tareas.
+  handle=await window.showSaveFilePicker({
+   suggestedName:filename,types:[{description:ext.toUpperCase(),accept:{[mime]:['.'+ext]}}]
+  });
+  if(!deliveryOpen(job))return;
+  deliveryStatus('saving');
+  stream=await handle.createWritable();
+  await stream.write(blob);
+  await stream.close();closed=true;
+  const ok=await sameContents(handle,blob);
+  if(!deliveryOpen(job))return;
+  if(ok)deliveryStatus('verified','ok',handle.name||filename);
+  else deliveryStatus('incomplete','error')
+ }catch(e){
+  if(stream&&!closed){try{await stream.abort()}catch{}}
+  if(!deliveryOpen(job))return;
+  if(closed)deliveryStatus('notVerified','',handle.name||filename);
+  else if(!handle&&e.name==='AbortError')deliveryStatus('cancelSave');
+  else deliveryStatus(e.name==='QuotaExceededError'?'noRoom':handle?'writeFailed':'pickerFailed','error')
+ }finally{
+  if(deliveryOpen(job))lockSave(false)
+ }
+};
+fileLink.addEventListener('click',e=>{
+ const job=pendingFile;
+ if(!deliveryOpen(job)||pickFile.disabled){e.preventDefault();return}
+ if(job.until&&Date.now()>job.until){
+  e.preventDefault();prepareFile(job.kind);return
+ }
+ deliveryStatus('checkFolder','',job.filename);
 });
 $('native').onclick=async()=>{
  if(!nativeFile)return;
- const id=deliveryId;
- try{await navigator.share({files:[nativeFile],title:document.title})}
- catch(e){if(id===deliveryId&&e.name!=='AbortError')$('sharedText').textContent=tr('shareFallback')}
+ const job=pendingFile;
+ try{await navigator.share({files:[nativeFile]})}
+ catch(e){if(deliveryOpen(job)&&e.name!=='AbortError')deliveryStatus('shareFallback','error')}
 };
+function configureSave(blob,filename,ext,sharing,kind){
+ pendingFile={blob,filename,ext,kind};
+ const touch=useTouch(),png=ext==='png',canPick=!webView&&touch&&window.isSecureContext&&typeof window.showSaveFilePicker==='function';
+ pickFile.hidden=!canPick;
+
+ if(navigator.share&&navigator.canShare&&window.File){
+  try{
+   const f=new File([blob],filename,{type:blob.type.split(';')[0]});
+   if(navigator.canShare({files:[f]})){
+    nativeFile=f;
+    $('nativeLabel').textContent=tr(png?'native':'nativeFile');
+    $('native').hidden=false
+   }
+  }catch{}
+ }
+ fileLink.className=canPick?'link alternateLink':'solid wide';
+ $('fileAction').textContent=tr('download')+' '+ext.toUpperCase();
+ const hint=service&&!sharing?'':canPick?tr('chooseFolder'):png&&touch?tr('touchHelp'):'';
+ $('saveTip').textContent=[hint,sharing?tr('saveInfo'):''].filter(Boolean).join(' ');
+ $('saveTip').hidden=!$('saveTip').textContent;
+}
 async function pngBlob(el){
  try{
   if(el.toBlob){
@@ -11003,7 +11253,7 @@ async function prepareFile(kind){
  const heading=tr(sharing?(asCard?'shareCard':'shareBall'):png?'imageReady':'ready');
  modal('sharing',tr(sharing?(asCard?'shareCard':'shareBall'):'fileTitle'));
  $('close').focus({preventScroll:true});
- let temp,blob,dimensions='';
+ let temp,blob,dimensions='',remote=false;
  try{
   await new Promise(ok=>setTimeout(ok,24));
   if(!active())return;
@@ -11022,30 +11272,33 @@ async function prepareFile(kind){
   const url=await urlForFile(blob);
   if(!active()){if(url.startsWith('blob:'))URL.revokeObjectURL(url);return}
   deliveryURL=url;
-  fileLink.href=url;fileLink.download=filename;
   if(png){
    fileImage.classList.toggle('cut',kind==='cutout');
    fileImage.alt=tr('previewAlt')+' · '+labelOf(state);
-   fileImage.src=url;fileImage.hidden=false;
-   if(navigator.share&&navigator.canShare&&window.File){
-    try{
-     const f=new File([blob],filename,{type:blob.type});
-     if(navigator.canShare({files:[f]})){nativeFile=f;$('native').hidden=false}
-    }catch{}
-   }
+   fileImage.src=url;fileImage.hidden=false
   }
-  $('fileAction').textContent=tr('download')+' '+ext.toUpperCase();
+  configureSave(blob,filename,ext,sharing,kind);
+  if(service){
+   remote=true;message.textContent=tr('connecting');
+   const result=await remoteLink(blob,kind);
+   if(!active())return;
+   pendingFile.until=result.until;pendingFile.filename=result.filename;
+   fileLink.href=result.href;fileLink.download=result.filename
+  }else{
+   fileLink.href=url;fileLink.download=filename
+  }
   const size=blob.size>=1e6?(blob.size/1e6).toLocaleString(state.lang,{maximumFractionDigits:1})+' MB':Math.ceil(blob.size/1000)+' kB';
   $('fileMeta').textContent=dimensions+size+' · '+ext.toUpperCase();
   $('fileMeta').hidden=false;fileLink.hidden=false;
-  $('saveTip').textContent=[png&&useTouch()?tr('touchHelp'):'',sharing?tr('saveInfo'):''].filter(Boolean).join(' ');
-  $('saveTip').hidden=!$('saveTip').textContent;
   $('title').textContent=heading;message.textContent='';
   view.dataset.state='ready';$('backFormats').hidden=false;
-  if(!useTouch()&&!sharing)fileLink.click()
+  if(!useTouch()&&!sharing&&!remote)fileLink.click()
  }catch(e){
   if(active()){
-   view.dataset.state='error';message.textContent=tr(png?'fileFail':'fileError');$('backFormats').hidden=false
+   view.dataset.state='error';message.textContent=tr(remote?'networkError':png?'fileFail':'fileError');$('backFormats').hidden=false;
+   if(remote){
+    $('renewFile').hidden=false;$('renewFile').onclick=()=>prepareFile(kind)
+   }
   }
  }finally{
   if(temp)temp.width=temp.height=1
@@ -11062,6 +11315,7 @@ $('download').onclick=()=>{
  if(!$('modal').open||$('sharing').hidden){
   $('returnNotice').hidden=true;$('freeBar').hidden=false
  }
+ $('remoteNotice').hidden=!service;$('remoteNotice').textContent=tr('transferNote');
  $('downloadText').textContent=labelOf(state)+' · '+motifs[state.pattern].textContent.trim()+' · '+$('tone').textContent;
  $('options').prepend(mode==='card'?$('pngCard'):$('pngBall'));
  const hasMarks=/[\u064B-\u065F\u0670\u0640]/.test(state.name);
@@ -11091,6 +11345,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{if(current&&mode==='ball')drawS
 else window.addEventListener('resize',()=>{if(current&&mode==='ball')drawScene()});
 tree.onload=()=>{if(current)drawScene()};
 tree.onerror=()=>toast(tr('treeError'));
+bindText.push(()=>{$('socialNote').hidden=!service;$('socialNote').textContent=tr('socialNote')});
 bindLocale();setLanguage(defaultLocale());show('ball');
 Promise.all([document.fonts.load('400 40px Arabia','العربية'),document.fonts.load('italic 600 96px Garamond'),document.fonts.load('500 42px Sans'),tree.decode()]).then(()=>{if(current)drawScene()}).catch(()=>{});
 
